@@ -1,4 +1,4 @@
-# CarPlayGAuto-releases
+# CoolPlay-releases
 
 This repository is dedicated to APK releases for GPlay, the CarPlay app for modified Geely HU systems based on the DiPlay fork.
 
