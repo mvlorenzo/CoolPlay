@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoolPlay · CarPlay for the Geely Coolray</title>
+<meta name="description" content="Wireless and wired CarPlay on the factory Geely Coolray screen. An experimental app for the Neusoft head unit with Android 4.3.">
+<meta name="theme-color" content="#061519">
+<link rel="canonical" href="https://mvlorenzo.github.io/CoolPlay-releases/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CoolPlay · CarPlay for the Geely Coolray">
+<meta property="og:description" content="Wireless and wired CarPlay on the factory Coolray screen.">
+<meta property="og:url" content="https://mvlorenzo.github.io/CoolPlay-releases/">
+<meta property="og:image" content="https://mvlorenzo.github.io/CoolPlay-releases/assets/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" href="assets/inter-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/inter-Regular.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/inter-SemiBold.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(assets/inter-Bold.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#061519;--text:#f2f8f7;--soft:#a9c0c2;--mint:#a5ffc9;--line:rgba(190,230,230,.17)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+a{color:var(--mint);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
+h1,h2{font-weight:700;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(1.9rem,4vw,2.9rem)}
+h3{font-size:1.12rem;font-weight:600;line-height:1.35}
+img{display:block;max-width:100%;height:auto}
+
+/* The same green, teal and blue light as the app's Home screen. */
+.top{background:
+  radial-gradient(52% 60% at 12% 22%,#13906b 0,transparent 100%),
+  radial-gradient(38% 46% at 62% 0,#1d9ca3 0,transparent 100%),
+  radial-gradient(56% 62% at 96% 58%,#2a63c4 0,transparent 100%),#08262b;position:relative}
+.top::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg))}
+.top>*{position:relative;z-index:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+.brand img{width:40px;height:40px}
+nav{display:flex;gap:28px}
+nav a{color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 0}
+nav a:hover{text-decoration:underline}
+.hero{padding:clamp(48px,8vw,92px) 0 clamp(36px,5vw,60px);max-width:900px}
+h1{font-size:clamp(2.7rem,6.6vw,4.7rem)}
+.lead{margin-top:24px;max-width:34em;font-size:clamp(1.08rem,2vw,1.28rem);line-height:1.5;color:#dcebeb}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:14px 30px;border-radius:99px;font-weight:600;text-decoration:none;color:var(--text);border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.1);transition:background .15s}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.main{background:linear-gradient(100deg,#fff,#e2eaf6);color:#0b2b30;border-color:#fff}
+.btn.main:hover{background:#fff}
+.btn[aria-disabled],.btn[aria-disabled]:hover{background:rgba(255,255,255,.08);color:#dcebeb;border-color:transparent;cursor:default}
+.meta{margin-top:18px;color:#cfe1e1;font-size:.95rem}
+.screen{border:clamp(6px,1vw,12px) solid #020708;border-radius:clamp(14px,2.2vw,28px);overflow:hidden;background:#020708;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 30px 70px rgba(0,0,0,.45)}
+.screen img{width:100%;border-radius:clamp(8px,1.3vw,17px)}
+figcaption{margin-top:14px;color:var(--soft);font-size:.9rem}
+
+section{padding:clamp(72px,10vw,124px) 0 0}
+.intro{margin-top:16px;max-width:40em;color:var(--soft)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;margin-top:44px}
+.features div{padding:24px 0 30px;border-top:1px solid var(--line)}
+.features p{margin-top:8px;color:var(--soft);font-size:1rem}
+
+.tour{display:grid;grid-template-columns:210px 1fr;gap:32px;align-items:center;margin-top:40px}
+.tabs{display:grid;gap:6px}
+.tabs button{font:600 1rem/1.3 Inter,system-ui,sans-serif;color:var(--soft);text-align:left;background:none;border:1px solid transparent;border-radius:99px;padding:14px 22px;cursor:pointer}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-pressed=true]{color:var(--text);background:rgba(170,225,220,.17);border-color:rgba(255,255,255,.5)}
+
+.fit{display:grid;grid-template-columns:5fr 7fr;gap:28px 72px}
+dl div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+dl div:last-child{border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}
+dd{font-weight:600}
+code{font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+
+.steps{list-style:none;padding:0;margin-top:44px;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin-bottom:20px;border-radius:50%;border:2px solid var(--mint);color:var(--mint);font-weight:700}
+.steps p{margin-top:8px;color:var(--soft);font-size:1rem}
+.note{margin-top:36px;color:var(--soft);max-width:48em}
+.note strong{color:var(--text)}
+.limits{list-style:none;padding:0}
+.limits li{padding:15px 0;border-top:1px solid var(--line);color:var(--soft)}
+.limits li:last-child{border-bottom:1px solid var(--line)}
+.limits strong{color:var(--text);font-weight:600}
+.warn{margin-top:clamp(72px,10vw,124px);padding:clamp(26px,4vw,44px);border-radius:24px;background:#0d2a30}
+.warn h2{font-size:1.5rem;letter-spacing:-.02em}
+.warn p{margin-top:14px;max-width:62em;color:#c3d6d7}
+footer{margin-top:72px;padding:30px 0 48px;border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
+footer p+p{margin-top:12px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
+
+@media(max-width:900px){
+  .features,.steps{grid-template-columns:repeat(2,1fr)}
+  .fit{grid-template-columns:1fr}
+  .tour{grid-template-columns:1fr;gap:20px}
+  .tabs{display:flex;flex-wrap:wrap}
+  .tabs button{padding:11px 18px}
+}
+@media(max-width:560px){
+  nav a:not(:last-child){display:none}
+  .features,.steps{grid-template-columns:1fr}
+  .steps{gap:26px}
+  .steps li{display:grid;grid-template-columns:46px 1fr;column-gap:18px}
+  .steps li::before{grid-row:1/3;margin:0}
+  .actions .btn{width:100%}
+  dl div{grid-template-columns:104px 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./"><img src="assets/logo.png" width="40" height="40" alt="">CoolPlay</a>
+      <nav aria-label="Page"><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a href="#install">Install</a></nav>
+    </header>
+    <div class="hero">
+      <h1>CarPlay on your Coolray’s own screen.</h1>
+      <p class="lead">CoolPlay runs on the factory Geely Coolray head unit and brings your iPhone’s maps, music, calls and Siri to it, wirelessly or over USB.</p>
+      <div class="actions">
+        <a class="btn main" id="download" role="link" aria-disabled="true">Download not available right now</a>
+        <a class="btn" href="#install">How to install</a>
+      </div>
+      <p class="meta"><span id="release">Experimental</span> · Android 4.3 head unit · Needs activation</p>
+    </div>
+    <figure>
+      <div class="screen"><img src="assets/home.webp" width="1920" height="683" alt="CoolPlay Home screen: Ready for CarPlay, with Bluetooth, hotspot, iPhone and video status and a Connect Wireless button"></div>
+      <figcaption>CoolPlay 0.0.50, Glass lens design, captured in an emulator.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="features">
+    <h2>Made for the way the Coolray works</h2>
+    <div class="features">
+      <div><h3>Wireless CarPlay</h3><p>Pair through the car’s own Bluetooth. CoolPlay then connects over the head unit’s hotspot, Wi-Fi Direct or a router.</p></div>
+      <div><h3>CarPlay over USB</h3><p>Plug in an iPhone with iOS 15 or later and use CarPlay with a cable.</p></div>
+      <div><h3>The full 1920×720 screen</h3><p>Adjust resolution, frame rate, icon rows and CarPlay size, or switch to right-hand drive.</p></div>
+      <div><h3>Calls, Siri and music</h3><p>Sound and microphone go through the car. Music gets quieter under navigation prompts.</p></div>
+      <div><h3>Steering-wheel keys</h3><p>Teach CoolPlay your keys, then assign them to media, calls, Siri or apps.</p></div>
+      <div><h3>Instrument cluster</h3><p>See the current track and navigation arrows behind the wheel.</p></div>
+      <div><h3>Starts with the car</h3><p>CoolPlay can open after the car starts and connect to your iPhone by itself.</p></div>
+      <div><h3>Updates in the app</h3><p>CoolPlay tells you about a new version. Nothing downloads until you confirm.</p></div>
+      <div><h3>Help when it won’t connect</h3><p>Check the head unit, follow a guided repair, or save a report with passwords and addresses removed.</p></div>
+    </div>
+  </section>
+
+  <section id="settings">
+    <h2>Set it up your way</h2>
+    <p class="intro">Large controls, plain descriptions, and a light or dark look that can follow the car’s night mode.</p>
+    <div class="tour">
+      <div class="tabs" id="tabs" role="group" aria-label="Settings page to show">
+        <button type="button" data-shot="connection" aria-pressed="true">Connection</button>
+        <button type="button" data-shot="display" aria-pressed="false">Display and video</button>
+        <button type="button" data-shot="sound" aria-pressed="false">Sound</button>
+        <button type="button" data-shot="vehicle" aria-pressed="false">Vehicle</button>
+      </div>
+      <div class="screen"><img id="shot" src="assets/connection.webp" width="1920" height="683" alt="CoolPlay settings: Connection"></div>
+    </div>
+  </section>
+
+  <section id="compatibility" class="fit">
+    <div>
+      <h2>Check your head unit first</h2>
+      <p class="intro">CoolPlay supports this head unit only. Other cars and firmware versions are not supported.</p>
+    </div>
+    <dl>
+      <div><dt>Car</dt><dd>Geely Coolray (SX11)</dd></div>
+      <div><dt>Head unit</dt><dd>Neusoft, board <code>C3ALFUS</code></dd></div>
+      <div><dt>Firmware</dt><dd>05.05 to 05.07</dd></div>
+      <div><dt>System</dt><dd>Android 4.3</dd></div>
+      <div><dt>iPhone</dt><dd>iOS 15 or later for USB; earlier versions are wireless only</dd></div>
+    </dl>
+  </section>
+
+  <section id="install">
+    <h2>Install it while parked</h2>
+    <p class="intro">CoolPlay goes on the car’s head unit, not on the iPhone.</p>
+    <ol class="steps">
+      <li><h3>Copy the APK</h3><p>Download it and put it on a USB stick.</p></li>
+      <li><h3>Open it in the car</h3><p>Plug the stick into the head unit, open the APK and install it.</p></li>
+      <li><h3>Activate CoolPlay</h3><p>Scan the QR code on the screen to ask for a license. With the car online, press Activate online.</p></li>
+      <li><h3>Connect your iPhone</h3><p>In Settings &gt; Connection, choose Wireless or Wired, then connect.</p></li>
+    </ol>
+    <p class="note"><strong>No internet in the car?</strong> Send the device code to the maintainer, then import the license file you receive from a USB stick.</p>
+    <p class="note"><strong>Using an older build called CarPlay?</strong> Uninstall it first, so the two apps do not compete for the iPhone. Its settings are not carried over.</p>
+  </section>
+
+  <section id="limits" class="fit">
+    <div>
+      <h2>Known limits</h2>
+      <p class="intro">CoolPlay is in active development. This is what to expect today.</p>
+    </div>
+    <ul class="limits">
+      <li><strong>USB charging is slow.</strong> CoolPlay offers the iPhone 500 mA to keep the car’s USB port on.</li>
+      <li><strong>USB needs Android’s VPN permission.</strong> The head unit may ask again after a restart.</li>
+      <li><strong>Wireless can pause for about a second</strong> now and then, mostly with a map on screen.</li>
+      <li><strong>A 5 GHz hotspot needs a one-time setup</strong> and has not been proven on a long drive.</li>
+      <li><strong>Android Auto does not work.</strong></li>
+    </ul>
+  </section>
+
+  <aside class="warn" aria-labelledby="warn">
+    <h2 id="warn">Before you install</h2>
+    <p>CoolPlay is an experimental hobby project, provided as is and without any warranty. You install it at your own risk: third-party apps and changes made with root may break the head unit or void its warranty. Do not let the screen distract you while driving.</p>
+    <p>CoolPlay is not certified by Apple. It identifies itself to the iPhone with experimental accessory keys that Apple did not issue for this project, so iPhones may stop accepting it.</p>
+  </aside>
+
+  <footer>
+    <p class="links"><a href="https://github.com/mvlorenzo/CoolPlay-releases/issues">Report a problem</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 license</a></p>
+    <p>Based on <a href="https://github.com/shilapi/xcertplay">xcertplay</a>, <a href="https://github.com/shihabal3amri/DiPlay">DiPlay</a> and <a href="https://github.com/otnep/coorlay">coorlay</a>.</p>
+    <p>Not affiliated with or endorsed by Apple, Geely or Neusoft. CarPlay and iPhone are trademarks of Apple Inc. Geely and Coolray are trademarks of Geely.</p>
+  </footer>
+</div>
+</main>
+
+<script>
+(function () {
+  var shot = document.getElementById('shot'), tabs = document.querySelectorAll('#tabs button');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+      shot.src = 'assets/' + tab.dataset.shot + '.webp';
+      shot.alt = 'CoolPlay settings: ' + tab.textContent;
+    });
+  });
+
+  // The button becomes a download only when the update server names a version.
+  var server = 'https://coolplay-updates.coolplay-license-server.workers.dev/';
+  fetch(server + 'manifest.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (latest) {
+      if (!latest || !latest.versionName) return;
+      var button = document.getElementById('download');
+      button.href = server + 'latest.apk';
+      button.textContent = 'Download APK';
+      button.removeAttribute('aria-disabled');
+      button.removeAttribute('role');
+      document.getElementById('release').textContent = 'Version ' + latest.versionName +
+        (latest.size ? ', ' + (latest.size / 1048576).toFixed(1) + ' MB' : '') + ' · Experimental';
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
