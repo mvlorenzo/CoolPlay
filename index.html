@@ -113,6 +113,8 @@ code{font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .support-uses{margin:0;padding-left:34px;color:var(--soft);font-size:clamp(1.02rem,1.8vw,1.18rem);line-height:1.55}
 .support-uses li{margin:13px 0;padding-left:8px}
 .support-uses li::marker{color:var(--text);font-size:.9em}
+.donation-qr{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:28px;margin-top:34px}
+.donation-qr>p{color:var(--soft);line-height:1.55}
 .support-actions{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:34px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .support-actions a{color:var(--text);font-weight:600;text-decoration:none}
 .support-actions a:hover{text-decoration:underline}
@@ -132,6 +134,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
   .features,.steps{grid-template-columns:repeat(2,1fr)}
   .fit{grid-template-columns:1fr}
   .donate{justify-self:start}
+  .donation-qr{grid-template-columns:1fr}
   .tour{grid-template-columns:1fr;gap:20px}
   .tabs{display:flex;flex-wrap:wrap}
   .tabs button{padding:11px 18px}
@@ -343,6 +346,14 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
       <li>Fuel and testing expenses using the developer's own vehicle</li>
       <li>Ongoing maintenance, compatibility, and improvements</li>
     </ul>
+
+    <div class="donation-qr">
+      <p>Scan the code with GCash, or with a bank or e-wallet app that supports InstaPay. Reading this on your phone? <a href="assets/donate-qr.png" download="CoolPlay-donation-QR.png">Save the QR code</a>, then open it from your payment app.</p>
+      <figure class="donate">
+        <img src="assets/donate-qr.png" width="694" height="694" alt="InstaPay QR code for donating to CoolPlay with GCash">
+        <figcaption>GCash · InstaPay</figcaption>
+      </figure>
+    </div>
 
     <div class="support-actions" aria-label="Support links">
       <a href="https://github.com/mvlorenzo/CoolPlay/issues">Report a problem</a>
