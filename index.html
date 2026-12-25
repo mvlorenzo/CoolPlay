@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CoolPlay · CarPlay for the Geely Coolray</title>
-<meta name="description" content="Wireless and wired CarPlay on the factory Geely Coolray screen. An experimental app for the Neusoft head unit with Android 4.3.">
+<title>CoolPlay · CarPlay and Android Auto for the Geely Coolray</title>
+<meta name="description" content="Wireless and wired CarPlay and Android Auto on the factory Geely Coolray screen. An experimental app for the Neusoft head unit with Android 4.3.">
 <meta name="theme-color" content="#061519">
 <link rel="canonical" href="https://mvlorenzo.github.io/CoolPlay-releases/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CoolPlay · CarPlay for the Geely Coolray">
-<meta property="og:description" content="Wireless and wired CarPlay on the factory Coolray screen.">
+<meta property="og:title" content="CoolPlay · CarPlay and Android Auto for the Geely Coolray">
+<meta property="og:description" content="Wireless and wired CarPlay and Android Auto on the factory Coolray screen.">
 <meta property="og:url" content="https://mvlorenzo.github.io/CoolPlay-releases/">
 <meta property="og:image" content="https://mvlorenzo.github.io/CoolPlay-releases/assets/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -124,8 +124,8 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
       <nav aria-label="Page"><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a href="#install">Install</a></nav>
     </header>
     <div class="hero">
-      <h1>CarPlay on your Coolray’s own screen.</h1>
-      <p class="lead">CoolPlay runs on the factory Geely Coolray head unit and brings your iPhone’s maps, music, calls and Siri to it, wirelessly or over USB.</p>
+      <h1>CarPlay and Android Auto on your Coolray’s own screen.</h1>
+      <p class="lead">CoolPlay runs on the factory Geely Coolray head unit and brings your phone’s maps, music, calls and voice assistant to it, wirelessly or over USB.</p>
       <div class="actions">
         <a class="btn main" id="download" role="link" aria-disabled="true">Download not available right now</a>
         <a class="btn" href="#install">How to install</a>
@@ -145,6 +145,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
     <div class="features">
       <div><h3>Wireless CarPlay</h3><p>Pair through the car’s own Bluetooth. CoolPlay then connects over the head unit’s hotspot, Wi-Fi Direct or a router.</p></div>
       <div><h3>CarPlay over USB</h3><p>Plug in an iPhone with iOS 15 or later and use CarPlay with a cable.</p></div>
+      <div><h3>Android Auto</h3><p>Connect an Android phone with a cable, or wirelessly through the head unit’s hotspot.</p></div>
       <div><h3>The full 1920×720 screen</h3><p>Adjust resolution, frame rate, icon rows and CarPlay size, or switch to right-hand drive.</p></div>
       <div><h3>Calls, Siri and music</h3><p>Sound and microphone go through the car. Music gets quieter under navigation prompts.</p></div>
       <div><h3>Steering-wheel keys</h3><p>Teach CoolPlay your keys, then assign them to media, calls, Siri or apps.</p></div>
@@ -180,17 +181,18 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
       <div><dt>Firmware</dt><dd>05.05 to 05.07</dd></div>
       <div><dt>System</dt><dd>Android 4.3</dd></div>
       <div><dt>iPhone</dt><dd>iOS 15 or later for USB; earlier versions are wireless only</dd></div>
+      <div><dt>Android phone</dt><dd>Tested with a Samsung Galaxy A16; other phones are untested</dd></div>
     </dl>
   </section>
 
   <section id="install">
     <h2>Install it while parked</h2>
-    <p class="intro">CoolPlay goes on the car’s head unit, not on the iPhone.</p>
+    <p class="intro">CoolPlay goes on the car’s head unit, not on the phone.</p>
     <ol class="steps">
       <li><h3>Copy the APK</h3><p>Download it and put it on a USB stick.</p></li>
       <li><h3>Open it in the car</h3><p>Plug the stick into the head unit, open the APK and install it.</p></li>
       <li><h3>Activate CoolPlay</h3><p>Scan the QR code on the screen to request activation. Then connect the car to the internet and press Activate online.</p></li>
-      <li><h3>Connect your iPhone</h3><p>In Settings &gt; Connection, choose Wireless or Wired, then connect.</p></li>
+      <li><h3>Connect your phone</h3><p>In Settings &gt; Connection, choose Wireless or Wired, then connect.</p></li>
     </ol>
     <p class="note"><strong>No internet in the car?</strong> Send the device code to the maintainer. You’ll get an activation file to import from a USB stick.</p>
     <p class="note"><strong>Using an older build called CarPlay?</strong> Uninstall it first, so the two apps do not compete for the iPhone. Its settings are not carried over.</p>
@@ -206,20 +208,22 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
       <li><strong>USB needs Android’s VPN permission.</strong> The head unit may ask again after a restart.</li>
       <li><strong>Wireless can pause for about a second</strong> now and then, mostly with a map on screen.</li>
       <li><strong>A 5 GHz hotspot needs a one-time setup</strong> and has not been proven on a long drive.</li>
-      <li><strong>Android Auto does not work.</strong></li>
+      <li><strong>Android Auto is new.</strong> It has been tested in the car with one phone, and not yet on a long drive.</li>
     </ul>
   </section>
 
   <aside class="warn" aria-labelledby="warn">
     <h2 id="warn">Before you install</h2>
     <p>CoolPlay is an experimental hobby project, provided as is and without any warranty. You install it at your own risk: third-party apps and changes made with root may break the head unit or void its warranty. Do not let the screen distract you while driving.</p>
-    <p>CoolPlay is not certified by Apple. It identifies itself to the iPhone with experimental accessory keys that Apple did not issue for this project, so iPhones may stop accepting it.</p>
+    <p>CoolPlay is not certified by Apple or Google. It identifies itself to the iPhone with experimental accessory keys that Apple did not issue for this project, so iPhones may stop accepting it.</p>
+    <p>For Android Auto it uses a publicly available head unit certificate that Google did not issue for this project, so Android phones may stop accepting it too.</p>
   </aside>
 
   <footer>
     <p class="links"><a href="https://github.com/mvlorenzo/CoolPlay-releases/issues">Report a problem</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 license</a></p>
+    <p>CoolPlay is free software. Ask for the source code of your version, free of charge, on the <a href="https://github.com/mvlorenzo/CoolPlay-releases/issues">issues page</a>.</p>
     <p>Based on <a href="https://github.com/shilapi/xcertplay">xcertplay</a>, <a href="https://github.com/shihabal3amri/DiPlay">DiPlay</a> and <a href="https://github.com/otnep/coorlay">coorlay</a>.</p>
-    <p>Not affiliated with or endorsed by Apple, Geely or Neusoft. CarPlay and iPhone are trademarks of Apple Inc. Geely and Coolray are trademarks of Geely.</p>
+    <p>Not affiliated with or endorsed by Apple, Google, Geely or Neusoft. CarPlay and iPhone are trademarks of Apple Inc. Android and Android Auto are trademarks of Google LLC. Geely and Coolray are trademarks of Geely.</p>
   </footer>
 </div>
 </main>
