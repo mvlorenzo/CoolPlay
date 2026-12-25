@@ -73,6 +73,7 @@ section{padding:clamp(72px,10vw,124px) 0 0}
 .tabs button[aria-pressed=true]{color:var(--text);background:rgba(170,225,220,.17);border-color:rgba(255,255,255,.5)}
 
 .fit{display:grid;grid-template-columns:5fr 7fr;gap:28px 72px}
+.support{grid-template-columns:7fr 5fr}
 dl div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
 dl div:last-child{border-bottom:1px solid var(--line)}
 dt{color:var(--soft)}
@@ -92,6 +93,11 @@ code{font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .warn{margin-top:clamp(72px,10vw,124px);padding:clamp(26px,4vw,44px);border-radius:24px;background:#0d2a30}
 .warn h2{font-size:1.5rem;letter-spacing:-.02em}
 .warn p{margin-top:14px;max-width:62em;color:#c3d6d7}
+.support{align-items:center}
+.support .actions .btn{overflow-wrap:anywhere}
+.donate{justify-self:end;width:min(320px,100%);padding:14px;border-radius:24px;background:#fff;color:#0b2b30;text-align:center}
+.donate img{width:100%}
+.donate figcaption{margin:4px 0 6px;color:#0b2b30;font-weight:600}
 footer{margin-top:72px;padding:30px 0 48px;border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
 footer p+p{margin-top:12px}
 footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
@@ -99,12 +105,13 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
 @media(max-width:900px){
   .features,.steps{grid-template-columns:repeat(2,1fr)}
   .fit{grid-template-columns:1fr}
+  .donate{justify-self:start}
   .tour{grid-template-columns:1fr;gap:20px}
   .tabs{display:flex;flex-wrap:wrap}
   .tabs button{padding:11px 18px}
 }
 @media(max-width:560px){
-  nav a:not(:last-child){display:none}
+  nav a:not([href="#install"]):not([href="#support"]){display:none}
   .features,.steps{grid-template-columns:1fr}
   .steps{gap:26px}
   .steps li{display:grid;grid-template-columns:46px 1fr;column-gap:18px}
@@ -121,7 +128,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
   <div class="wrap">
     <header>
       <a class="brand" href="./"><img src="assets/logo.png" width="40" height="40" alt="">CoolPlay</a>
-      <nav aria-label="Page"><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a href="#install">Install</a></nav>
+      <nav aria-label="Page"><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a href="#install">Install</a><a href="#support">Support</a></nav>
     </header>
     <div class="hero">
       <h1>CarPlay and Android Auto on your Coolray’s own screen.</h1>
@@ -218,6 +225,23 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
     <p>CoolPlay is not certified by Apple or Google. It identifies itself to the iPhone with experimental accessory keys that Apple did not issue for this project, so iPhones may stop accepting it.</p>
     <p>For Android Auto it uses a publicly available head unit certificate that Google did not issue for this project, so Android phones may stop accepting it too.</p>
   </aside>
+
+  <section id="support" class="fit support">
+    <div>
+      <h2>Support CoolPlay</h2>
+      <p class="intro">CoolPlay is a hobby project. If it is useful to you, you can support its development with a donation of any amount. Donations are optional.</p>
+      <p class="intro">Scan the code with GCash, or with a bank or e-wallet app that supports InstaPay. Reading this on your phone? <a href="assets/donate-qr.png" download="CoolPlay-donation-QR.png">Save the QR code</a>, then open it from your payment app.</p>
+      <h3 style="margin-top:34px">Questions or feedback?</h3>
+      <div class="actions" style="margin-top:16px">
+        <a class="btn" href="https://www.facebook.com/profile.php?id=61586953613384" target="_blank" rel="noopener">Message on Facebook</a>
+        <a class="btn" href="mailto:mv.lorenzo@icloud.com?subject=CoolPlay">mv.lorenzo@icloud.com</a>
+      </div>
+    </div>
+    <figure class="donate">
+      <img src="assets/donate-qr.png" width="694" height="694" alt="InstaPay QR code for donating to CoolPlay with GCash">
+      <figcaption>GCash · InstaPay</figcaption>
+    </figure>
+  </section>
 
   <footer>
     <p class="links"><a href="https://github.com/mvlorenzo/CoolPlay/issues">Report a problem</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 license</a></p>
