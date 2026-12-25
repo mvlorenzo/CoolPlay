@@ -66,13 +66,92 @@ section{padding:clamp(72px,10vw,124px) 0 0}
 .features div{padding:24px 0 30px;border-top:1px solid var(--line)}
 .features p{margin-top:8px;color:var(--soft);font-size:1rem}
 
-.tour{display:grid;grid-template-columns:210px 1fr;gap:32px;align-items:center;margin-top:40px}
-.tabs{display:grid;gap:6px}
-.tabs button{font:600 1rem/1.3 Inter,system-ui,sans-serif;color:var(--soft);text-align:left;background:none;border:1px solid transparent;border-radius:99px;padding:14px 22px;cursor:pointer}
-.tabs button:hover{color:var(--text)}
-.tabs button[aria-pressed=true]{color:var(--text);background:rgba(170,225,220,.17);border-color:rgba(255,255,255,.5)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:44px}
+.card{position:relative;display:flex;flex-direction:column;grid-column:span 2;min-height:290px;padding:26px 28px 28px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(160deg,#0f3037,#0a2127);overflow:hidden}
+.card.w3{grid-column:span 3}
+.card.w4{grid-column:span 4}
+.card h3{font-size:1.24rem;letter-spacing:-.01em}
+.card p{margin-top:8px;max-width:34em;color:#b9cfd0;font-size:1rem}
+.vis{flex:1;display:flex;align-items:center;min-height:118px;padding-bottom:22px;color:var(--text)}
+.vis svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.art{width:100%;max-height:130px;overflow:visible}
+.vis .art{stroke-width:3}
+.art .hi{stroke:var(--mint)}
+.art .dim{stroke:rgba(190,230,230,.28);stroke-width:2}
+.art .sun{fill:#ffd98a;stroke:none}
+.art .moon{fill:#a9c6ff;stroke:none}
+.art .dot{fill:var(--mint);stroke:none}
+.glow{background:
+  radial-gradient(70% 90% at 0 0,#12775c 0,transparent 100%),
+  radial-gradient(80% 110% at 100% 100%,#2a63c4 0,transparent 100%),#0a2b33}
+.lens{justify-content:flex-end;padding-right:320px}
+.lens h3{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.03em;line-height:1.1}
+.lens p{color:#dcebeb}
+.lens .vis{position:absolute;inset:0 0 0 auto;aspect-ratio:680/720;padding:0}
+.lens .vis img{width:100%;height:100%;object-fit:cover;object-position:100% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%);mask-image:linear-gradient(90deg,transparent,#000 14%)}
+.day{background:linear-gradient(90deg,#0b1a33,#12505a 24%,#1a6a68 50%,#12505a 76%,#0b1a33)}
+.day p{color:#dcebeb}
+.day .vis{position:relative;display:block}
+.day .art{display:block;max-height:152px}
+.art text{fill:currentColor;stroke:none;font:600 20px Inter,system-ui,sans-serif;text-anchor:middle}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{padding:9px 17px;border-radius:99px;border:1px solid rgba(165,255,201,.45);background:rgba(165,255,201,.09);color:var(--mint);font-weight:600;font-size:.95rem}
+.seats,.mix{display:grid;grid-template-columns:auto 1fr;gap:16px 20px;align-items:center;width:100%}
+.vis b{font-weight:600;font-size:.95rem}
+.seats span{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.seats i,.mix span,.mix i{display:block;height:10px;border-radius:9px;background:rgba(190,230,230,.16)}
+.seats .on,.mix i{background:var(--mint)}
+.mix .low{background:#7fb4ff}
+.keys{display:flex;flex-wrap:wrap;gap:10px}
+.keys svg{width:48px;height:48px;padding:13px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.menu span{display:grid;justify-items:center;gap:8px;padding:14px 2px 11px;border-radius:15px;background:rgba(255,255,255,.1);font-weight:600;font-size:.74rem}
+.menu svg{width:26px;height:26px}
+.cluster{display:flex;align-items:center;gap:24px;width:100%;padding:18px 24px;border-radius:20px;background:#04100f;border:1px solid rgba(255,255,255,.12)}
+.cluster svg{flex:none;width:58px;height:58px;color:var(--mint);stroke-width:6}
+.cluster div{padding-left:24px;border-left:1px solid var(--line)}
+.cluster b{display:block;font-size:1.05rem}
+.cluster em{font-style:normal;color:var(--soft);font-size:.92rem}
+.card.plain{min-height:0}
+.plain .vis{min-height:74px}
+.wide{font-weight:700;font-size:clamp(1.7rem,2.9vw,2.3rem);letter-spacing:-.04em;white-space:nowrap;color:var(--mint)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);width:100%;font-weight:600;font-size:.88rem;text-align:center}
+.flow span{position:relative}
+.flow span::before{content:"";position:relative;z-index:1;display:block;width:16px;height:16px;margin:0 auto 9px;border-radius:50%;border:3px solid var(--mint);background:#0c272e}
+.flow span:last-child::before{background:var(--mint)}
+.flow span+span::after{content:"";position:absolute;top:7px;right:calc(50% + 8px);width:calc(100% - 16px);height:2px;background:rgba(165,255,201,.45)}
 
-.fit{display:grid;grid-template-columns:5fr 7fr;gap:28px 72px}
+.setup{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px 36px;align-items:start;margin-top:44px}
+.pick{display:grid;gap:6px;position:sticky;top:24px}
+.pick button{display:flex;align-items:center;gap:14px;font:600 1rem/1.3 Inter,system-ui,sans-serif;color:var(--soft);text-align:left;background:none;border:1px solid transparent;border-radius:99px;padding:14px 20px;cursor:pointer}
+.pick button:hover{color:var(--text)}
+.pick svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pick button[aria-selected=true]{color:var(--text);background:rgba(170,225,220,.17);border-color:rgba(255,255,255,.5)}
+.pick button[aria-selected=true] svg{color:var(--mint)}
+.page{grid-column:2;border:1px solid var(--line);border-radius:28px;background:linear-gradient(170deg,#0f3037,#0a2127);overflow:hidden}
+.page[hidden]{display:none}
+.page img{width:100%;border-bottom:1px solid var(--line)}
+.page h3{padding:30px 34px 0;font-size:clamp(1.4rem,2.6vw,1.8rem);letter-spacing:-.02em;line-height:1.2}
+.page dl{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px;padding:24px 34px 36px}
+.page dl div,.page dl div:last-child{display:block;padding:16px 0 0;border:0;border-top:1px solid var(--line)}
+.page dt{color:var(--text);font-weight:600}
+.page dd{margin-top:5px;color:#b9cfd0;font-weight:400;font-size:1rem}
+
+.check{display:grid;grid-template-columns:1.75fr 1fr;gap:18px;margin-top:44px}
+.check .card{grid-column:auto;min-height:0}
+.check .unit{grid-row:span 2;padding:34px}
+.unit h3{margin-top:30px;font-size:clamp(1.4rem,2.6vw,1.8rem);letter-spacing:-.02em;line-height:1.2}
+.dash{padding:0 6%}
+.dash .screen{border-width:8px;border-radius:20px}
+.dash .screen img{border-radius:12px}
+.unit dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.unit dl div,.unit dl div:last-child{display:grid;grid-template-columns:30px 1fr;gap:1px 14px;padding:14px 18px;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:rgba(4,20,24,.42)}
+.unit dl svg{grid-row:1/3;align-self:center;width:30px;height:30px;padding:6px;border-radius:50%;background:var(--mint);fill:none;stroke:#0b2b30;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.unit dt{font-size:.88rem;color:#c3d6d7}
+.phone{flex-direction:row;align-items:center;gap:26px}
+.handset{flex:none;width:62px;fill:none;stroke:var(--mint);stroke-width:2.4;stroke-linecap:round}
+.phone strong{color:var(--text);font-weight:600}
+
 .support{grid-template-columns:7fr 5fr}
 dl div{display:grid;grid-template-columns:130px 1fr;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
 dl div:last-child{border-bottom:1px solid var(--line)}
@@ -80,30 +159,27 @@ dt{color:var(--soft)}
 dd{font-weight:600}
 code{font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 
-.steps{list-style:none;padding:0;margin-top:44px;counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.steps li{counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;margin-bottom:20px;border-radius:50%;border:2px solid var(--mint);color:var(--mint);font-weight:700}
-.steps p{margin-top:8px;color:var(--soft);font-size:1rem}
-.note{margin-top:36px;color:var(--soft);max-width:48em}
-.note strong{color:var(--text)}
-.limits{list-style:none;padding:0}
-.limits li{padding:15px 0;border-top:1px solid var(--line);color:var(--soft)}
-.limits li:last-child{border-bottom:1px solid var(--line)}
-.limits strong{color:var(--text);font-weight:600}
-.warn{margin-top:clamp(72px,10vw,124px);padding:clamp(26px,4vw,44px);border-radius:24px;background:#0d2a30}
-.warn h2{font-size:1.5rem;letter-spacing:-.02em}
-.warn p{margin-top:14px;max-width:62em;color:#c3d6d7}
-.groups{margin-top:40px;border-bottom:1px solid var(--line)}
-.groups details{border-top:1px solid var(--line)}
-.groups summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;font-size:1.25rem;font-weight:600;cursor:pointer;list-style:none}
-.groups summary::-webkit-details-marker{display:none}
-.groups summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border:solid var(--mint);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.groups details[open] summary::after{transform:rotate(-135deg)}
-.groups dl{padding-bottom:26px}
-.groups dl div{grid-template-columns:230px 1fr}
-.groups dl div:last-child{border-bottom:0}
-.groups dt{color:var(--text);font-weight:600}
-.groups dd{color:var(--soft);font-weight:400}
+.steps{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:1fr 1fr 1.55fr 1fr;gap:18px}
+.steps .card{grid-column:auto;min-height:0;padding:26px 24px 28px}
+.steps .vis{flex:none;min-height:128px;padding:6px 0 26px}
+.steps .art{width:128px;height:96px;stroke-width:2.6}
+.num{position:absolute;top:20px;right:22px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--mint);color:var(--mint);font-weight:700}
+.big .num{background:var(--mint);color:#0b2b30}
+.sub{list-style:none;margin-top:12px;padding:0;color:#dcebeb;font-size:1rem}
+.sub li{padding:11px 0;border-top:1px solid rgba(255,255,255,.16)}
+.sub li:last-child{padding-bottom:0}
+.hints{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.hints p{padding:20px 24px;border:1px solid var(--line);border-radius:20px;color:var(--soft);font-size:1rem}
+.hints strong{display:block;margin-bottom:4px;color:var(--text);font-weight:600}
+.limits .card{min-height:0;padding:28px}
+.limits b{margin-bottom:26px;font-weight:700;font-size:clamp(2rem,3.4vw,2.8rem);line-height:1;letter-spacing:-.045em;color:#ffd98a}
+.limits h3{font-size:1.12rem}
+.warn{margin-top:clamp(72px,10vw,124px);padding:clamp(26px,4vw,44px);border-radius:28px;border:1px solid rgba(255,217,138,.34);background:linear-gradient(160deg,#2a2a1c,#0d2429 55%)}
+.warn h2{display:flex;align-items:center;gap:14px;font-size:clamp(1.5rem,2.8vw,2rem);letter-spacing:-.02em}
+.warn svg{flex:none;width:34px;height:34px;fill:none;stroke:#ffd98a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.warn div{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 40px;margin-top:24px}
+.warn p{color:#c3d6d7;font-size:1rem}
+.warn strong{display:block;margin-bottom:5px;color:var(--text);font-weight:600}
 .support-intro{margin-top:18px;max-width:44em;color:var(--soft)}
 .give{display:grid;grid-template-columns:1fr auto;gap:36px 64px;align-items:center;margin-top:44px;padding:clamp(24px,4vw,48px);border-radius:28px;border:1px solid var(--line);background:
   radial-gradient(60% 90% at 0 0,rgba(19,144,107,.42) 0,transparent 100%),
@@ -128,25 +204,63 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
 .fine{display:grid;grid-template-columns:1fr 1fr;gap:16px 64px;margin-top:28px}
 .copy{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
 
+@media(max-width:1100px){
+  .card,.card.w3{grid-column:span 3}
+  .card.w4{grid-column:1/-1}
+  .plain:last-child,.limits .card:last-child{grid-column:1/-1}
+  .steps{grid-template-columns:1fr 1fr}
+}
 @media(max-width:900px){
-  .features,.steps{grid-template-columns:repeat(2,1fr)}
-  .fit{grid-template-columns:1fr}
+  .check{grid-template-columns:1fr 1fr}
+  .check .unit{grid-column:1/-1;grid-row:auto}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .warn div{grid-template-columns:1fr}
   .give,.fine{grid-template-columns:minmax(0,1fr)}
   .donate{justify-self:center}
-  .tour{grid-template-columns:1fr;gap:20px}
-  .tabs{display:flex;flex-wrap:wrap}
-  .tabs button{padding:11px 18px}
+  .setup{grid-template-columns:minmax(0,1fr)}
+  .page{grid-column:1}
+  .pick{position:static;display:flex;flex-wrap:wrap;gap:8px}
+  .pick button{padding:10px 16px;gap:9px;border-color:var(--line)}
 }
 @media(max-width:560px){
   header nav a:not([href="#install"]):not([href="#support"]){display:none}
-  .features,.steps{grid-template-columns:1fr}
-  .steps{gap:26px}
-  .steps li{display:grid;grid-template-columns:46px 1fr;column-gap:18px}
-  .steps li::before{grid-row:1/3;margin:0}
+  .features,.steps,.hints{grid-template-columns:minmax(0,1fr)}
+  .bento{gap:14px}
+  .card,.card.w3,.card.w4{grid-column:1/-1;min-height:0;padding:22px}
+  .lens .vis{position:static;width:230px;height:230px;margin:0 auto 8px}
+  .lens .vis img{-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent);object-position:97% 50%}
+  .steps,.hints{gap:14px}
+  .steps .vis{min-height:0;padding-bottom:18px}
+  .steps .art{width:96px;height:72px}
+  .limits b{margin-bottom:14px}
+  .limits .card{padding:22px}
   .actions .btn{width:100%}
   dl div{grid-template-columns:104px 1fr}
-  .groups dl div{grid-template-columns:1fr;gap:4px}
-}
+  .page{border-radius:20px}
+  .check,.unit dl{grid-template-columns:minmax(0,1fr)}
+  .check .unit{padding:22px}
+  .dash{padding:0}
+  .page h3{padding:22px 20px 0}
+  .page dl{grid-template-columns:1fr;gap:20px;padding:18px 20px 26px}
+  .pick button{font-size:.93rem;padding:9px 13px}
+  }
+/* Scroll animations. The script adds .anim, so without it, on paper or with reduced motion everything simply shows. */
+.anim .rise{opacity:0;translate:0 34px}
+.anim .rise.in{opacity:1;translate:none;transition:opacity .7s ease var(--d,0s),translate .8s cubic-bezier(.2,.75,.25,1) var(--d,0s)}
+.anim .card .seats .on{transform:scaleX(0);transform-origin:left}
+.anim .card.in .seats .on{transform:none;transition:transform .45s ease calc(var(--d,0s) + .35s)}
+.anim .card.in .seats .on:nth-child(2){transition-delay:calc(var(--d,0s) + .65s)}
+.anim .card.in .seats .on:nth-child(3){transition-delay:calc(var(--d,0s) + .95s)}
+.anim .card .mix .low{width:100%!important}
+.anim .card.in .mix .low{width:20%!important;transition:width .9s ease calc(var(--d,0s) + .7s)}
+.anim .card [pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
+.anim .card.in [pathLength]{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s ease calc(var(--d,0s) + .3s)}
+.anim .card .sun{opacity:0;transform:translateY(46px)}
+.anim .card.in .sun{opacity:1;transform:none;transition:opacity .6s ease calc(var(--d,0s) + .7s),transform 1s cubic-bezier(.2,.75,.25,1) calc(var(--d,0s) + .7s)}
+.anim .card .flow span+span::after{transform:scaleX(0);transform-origin:left}
+.anim .card.in .flow span+span::after{transform:none;transition:transform .5s ease calc(var(--d,0s) + .4s)}
+.anim .card.in .flow span:last-child::after{transition-delay:calc(var(--d,0s) + .9s)}
+@media print{.anim .rise{opacity:1;translate:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -177,28 +291,75 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
 <div class="wrap">
   <section id="features">
     <h2>Made for the way the Coolray works</h2>
-    <div class="features">
-      <div><h3>Wireless CarPlay</h3><p>Pair through the car’s own Bluetooth. CoolPlay then connects over the head unit’s hotspot, Wi-Fi Direct or a router.</p></div>
-      <div><h3>CarPlay over USB</h3><p>Plug in an iPhone with iOS 15 or later and use CarPlay with a cable.</p></div>
-      <div><h3>Android Auto</h3><p>Connect an Android phone with a cable, or wirelessly. It can open by itself when the phone is plugged in or comes into the car.</p></div>
-      <div><h3>Seat ventilation</h3><p>Cool the front seats when the engine or air conditioning starts, on cars that have it. Each seat has its own level.</p></div>
-      <div><h3>Light and dark by itself</h3><p>CoolPlay, CarPlay and Android Auto go dark in the evening and light in the morning, or stay the way you choose.</p></div>
-      <div><h3>The full 1920×720 screen</h3><p>Set the size, sharpness and frame rate, or switch to right-hand drive.</p></div>
-      <div><h3>Calls, voice and music</h3><p>Sound and microphone go through the car. Music gets quieter under navigation prompts, by as much as you like.</p></div>
-      <div><h3>Steering-wheel keys</h3><p>Teach CoolPlay your keys, then use them for media, calls, the voice assistant and CarPlay apps.</p></div>
-      <div><h3>Instrument cluster</h3><p>With CarPlay, see the current track and navigation arrows behind the wheel.</p></div>
-      <div><h3>Quick menu</h3><p>Hold three fingers on the picture for Back, Settings, Car and Disconnect.</p></div>
-      <div><h3>Starts with the car</h3><p>CoolPlay can open after the car starts and connect to your phone by itself.</p></div>
-      <div><h3>Updates in the app</h3><p>CoolPlay checks for a new version once a day when the car has internet. Nothing downloads until you confirm.</p></div>
+    <p class="intro">Your phone, the car’s own controls and the whole factory screen, working together.</p>
+    <div class="bento">
+      <div class="card w4 glow lens">
+        <div class="vis" aria-hidden="true"><img src="assets/home.webp" width="1920" height="720" alt=""></div>
+        <h3>Wireless CarPlay</h3><p>Pair through the car’s own Bluetooth. CoolPlay then connects over the head unit’s hotspot, Wi-Fi Direct or a router.</p>
+      </div>
+      <div class="card w2">
+        <div class="vis" aria-hidden="true"><svg class="art" viewBox="0 0 240 110"><rect x="14" y="8" width="50" height="94" rx="11"/><path d="M33 92h12"/><path class="hi" pathLength="1" d="M64 55h42c20 0 14-26 34-26s14 26 34 26h12"/><rect class="hi" x="186" y="43" width="26" height="24" rx="4"/><path class="hi" d="M212 49h14v12h-14"/></svg></div>
+        <h3>CarPlay over USB</h3><p>Plug in an iPhone with iOS 15 or later and use CarPlay with a cable.</p>
+      </div>
+      <div class="card w2">
+        <div class="vis" aria-hidden="true"><div class="pills"><span>Cable</span><span>Wireless</span><span>Opens by itself</span></div></div>
+        <h3>Android Auto</h3><p>Connect an Android phone with a cable, or wirelessly. It can open by itself when the phone is plugged in or comes into the car.</p>
+      </div>
+      <div class="card w4 day">
+        <div class="vis" aria-hidden="true"><svg class="art" viewBox="0 0 600 152"><path class="dim" d="M20 112h560"/><path class="dim" stroke-dasharray="3 9" d="M20 112C70 112 90 112 130 112"/><path class="hi" pathLength="1" d="M130 112C200-4 400-4 470 112"/><circle class="sun" cx="300" cy="25" r="15"/><path class="moon" d="M541 48a21 21 0 1 0 21 28 17 17 0 0 1-21-28z"/><path class="moon" d="M53 48a21 21 0 1 0 21 28 17 17 0 0 1-21-28z"/><circle class="dot" cx="130" cy="112" r="6"/><circle class="dot" cx="470" cy="112" r="6"/><text x="130" y="146">6:30</text><text x="470" y="146">18:30</text></svg></div>
+        <h3>Light and dark by itself</h3><p>CarPlay and Android Auto go dark in the evening and light in the morning, or stay the way you choose.</p>
+      </div>
+      <div class="card w2">
+        <div class="vis" aria-hidden="true"><div class="seats"><b>Driver</b><span><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Passenger</b><span><i class="on"></i><i></i><i></i></span></div></div>
+        <h3>Seat ventilation</h3><p>Cool the front seats when the engine or air conditioning starts, on cars that have it. Each seat has its own level.</p>
+      </div>
+      <div class="card w2">
+        <div class="vis" aria-hidden="true"><div class="keys"><svg viewBox="0 0 24 24"><path d="M18 6v12l-9-6zM6 6v12"/></svg><svg viewBox="0 0 24 24"><path d="M5 6v12l8-6zM16 6v12M20 6v12"/></svg><svg viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg><svg viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>
+        <h3>Steering-wheel keys</h3><p>Teach CoolPlay your keys, then use them for media, calls, the voice assistant and CarPlay apps.</p>
+      </div>
+      <div class="card w2">
+        <div class="vis" aria-hidden="true"><div class="menu"><span><svg viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></svg>Back</span><span><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Settings</span><span><svg viewBox="0 0 24 24"><path d="M3 16v-4l2.5-6h13L21 12v4zM3 12h18"/><circle cx="7.5" cy="16.500" r="2"/><circle cx="16.500" cy="16.500" r="2"/></svg>Car</span><span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Disconnect</span></div></div>
+        <h3>Quick menu</h3><p>Hold three fingers on the picture for Back, Settings, Car and Disconnect.</p>
+      </div>
+      <div class="card w3">
+        <div class="vis" aria-hidden="true"><div class="cluster"><svg viewBox="0 0 64 64"><path d="M18 56V34a10 10 0 0 1 10-10h22M38 10l14 14-14 14"/></svg><div><b>Song title</b><em>Artist · Album</em></div></div></div>
+        <h3>Instrument cluster</h3><p>With CarPlay, see the current track and navigation arrows behind the wheel.</p>
+      </div>
+      <div class="card w3">
+        <div class="vis" aria-hidden="true"><div class="mix"><b>Navigation</b><span><i style="width:100%"></i></span><b>Music</b><span><i class="low" style="width:20%"></i></span></div></div>
+        <h3>Calls, voice and music</h3><p>Sound and microphone go through the car. Music gets quieter under navigation prompts, by as much as you like.</p>
+      </div>
+      <div class="card w2 plain">
+        <div class="vis" aria-hidden="true"><div class="wide">1920 × 720</div></div>
+        <h3>The full screen</h3><p>Set the size, sharpness and frame rate, or switch to right-hand drive.</p>
+      </div>
+      <div class="card w2 plain">
+        <div class="vis" aria-hidden="true"><div class="flow"><span>Car</span><span>CoolPlay</span><span>Phone</span></div></div>
+        <h3>Starts with the car</h3><p>CoolPlay can open after the car starts and connect to your phone by itself.</p>
+      </div>
+      <div class="card w2 plain">
+        <div class="vis" aria-hidden="true"><div class="pills"><span>Once a day</span><span>You confirm</span></div></div>
+        <h3>Updates in the app</h3><p>CoolPlay checks for a new version once a day when the car has internet. Nothing downloads until you confirm.</p>
+      </div>
     </div>
   </section>
 
   <section id="details">
-    <h2>Every feature in detail</h2>
-    <p class="intro">What you can set up in CoolPlay 0.0.56. Open a group to read more.</p>
-    <div class="groups">
-      <details open>
-        <summary>Connection</summary>
+    <h2>Set it up your way</h2>
+    <p class="intro">Pick a page to see its screen in CoolPlay 0.0.56 and everything you can set there.</p>
+    <div class="setup">
+      <div class="pick" role="tablist" aria-label="Settings pages">
+        <button type="button" role="tab" id="tab-connection" aria-controls="page-connection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500a13 13 0 0 1 18 0M6 13a8.500 8.500 0 0 1 12 0M9 16.500a4.300 4.300 0 0 1 6 0"/><path d="M12 20h.01"/></svg>Connection</button>
+        <button type="button" role="tab" id="tab-androidauto" aria-controls="page-androidauto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/></svg>Android Auto</button>
+        <button type="button" role="tab" id="tab-display" aria-controls="page-display"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="12" rx="2"/><path d="M9 20h6"/></svg>Picture and look</button>
+        <button type="button" role="tab" id="tab-sound" aria-controls="page-sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.300 4.300 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg>Sound</button>
+        <button type="button" role="tab" id="tab-vehicle" aria-controls="page-vehicle"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.300"/><path d="M3.300 10.500l6.500 1M20.700 10.500l-6.500 1M12 14.300V21"/></svg>Car</button>
+        <button type="button" role="tab" id="tab-extras" aria-controls="page-extras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500l1.500 10h7a2 2 0 0 1 2 2V17H8.500a3 3 0 0 1-3-2.500L4 5M9 17v3.500M16 17v3.500"/></svg>Seat ventilation</button>
+        <button type="button" role="tab" id="tab-system" aria-controls="page-system"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.400-5.700M20 3.500v4h-4"/></svg>Help and updates</button>
+      </div>
+      <div class="page" role="tabpanel" id="page-connection" aria-labelledby="tab-connection" tabindex="0">
+        <img src="assets/connection.webp" width="1920" height="720" alt="CoolPlay settings: Connection">
+        <h3>Connection</h3>
         <dl>
           <div><dt>Wi-Fi link</dt><dd>Automatic, the head unit’s hotspot, Wi-Fi Direct, an external router or a USB network device. Only links your head unit has can be chosen; the Coolray itself has no Wi-Fi Direct.</dd></div>
           <div><dt>Hotspot band</dt><dd>2.4 GHz, or 5 GHz after a one-time setup with root access or a USB stick. The setup can be undone.</dd></div>
@@ -206,9 +367,10 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
           <div><dt>iPhone internet</dt><dd>The iPhone can keep using its own mobile data while the car’s Wi-Fi carries only CarPlay.</dd></div>
           <div><dt>USB</dt><dd>CarPlay by cable for iPhones with iOS 15 or later. Older iPhones connect wirelessly.</dd></div>
         </dl>
-      </details>
-      <details>
-        <summary>Android Auto</summary>
+      </div>
+      <div class="page" role="tabpanel" id="page-androidauto" aria-labelledby="tab-androidauto" tabindex="0">
+        <img src="assets/androidauto.webp" width="1920" height="720" loading="lazy" alt="CoolPlay settings: Android Auto">
+        <h3>Android Auto</h3>
         <dl>
           <div><dt>Two ways to connect</dt><dd>By USB cable, or wirelessly through the car’s Bluetooth and the head unit’s hotspot.</dd></div>
           <div><dt>Opens by itself</dt><dd>When a phone is plugged in or, once it has worked wirelessly, comes into the car. A running CarPlay always stays.</dd></div>
@@ -217,22 +379,24 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
           <div><dt>Sound</dt><dd>Head unit or phone microphone for the assistant, and its own music buffer and volumes.</dd></div>
           <div><dt>Wheel keys</dt><dd>The media, answer, hang-up and voice keys work here too.</dd></div>
         </dl>
-      </details>
-      <details>
-        <summary>Picture and look</summary>
+      </div>
+      <div class="page" role="tabpanel" id="page-display" aria-labelledby="tab-display" tabindex="0">
+        <img src="assets/display.webp" width="1920" height="720" loading="lazy" alt="CoolPlay settings: Display and video">
+        <h3>Picture and look</h3>
         <dl>
           <div><dt>CarPlay size</dt><dd>Automatic, small, medium or large, plus DPI and an option for three rows of icons.</dd></div>
           <div><dt>Resolution</dt><dd>Automatic, native, a slider or your own width and height.</dd></div>
           <div><dt>Frame rate</dt><dd>Automatic, 20, 30 or 60 frames per second.</dd></div>
           <div><dt>Decoding</dt><dd>H.264 in hardware or software, and optional H.265.</dd></div>
-          <div><dt>Appearance</dt><dd>Always light, always dark, or automatic. Without a night mode in the car, it is light from 6:30 to 18:30.</dd></div>
+          <div><dt>Appearance</dt><dd>For CarPlay and Android Auto: always light, always dark, or automatic. Without a night mode in the car, it is light from 6:30 to 18:30.</dd></div>
           <div><dt>Home</dt><dd>Two designs, Glass lens and Classic. Show or hide the car’s date and climate bars around it.</dd></div>
           <div><dt>Car brand logo</dt><dd>Choose from nearly 500 car logos for the CarPlay icon that leads back to the car.</dd></div>
           <div><dt>Screen</dt><dd>Full-screen picture, right-hand drive and screen rotation.</dd></div>
         </dl>
-      </details>
-      <details>
-        <summary>Sound</summary>
+      </div>
+      <div class="page" role="tabpanel" id="page-sound" aria-labelledby="tab-sound" tabindex="0">
+        <img src="assets/sound.webp" width="1920" height="720" loading="lazy" alt="CoolPlay settings: Sound">
+        <h3>Sound</h3>
         <dl>
           <div><dt>Duck level</dt><dd>How far music drops while navigation speaks or a call rings.</dd></div>
           <div><dt>Echo cancellation</dt><dd>Removes the speakers’ sound from the microphone during calls when the head unit cannot do it itself.</dd></div>
@@ -241,93 +405,109 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
           <div><dt>Sound routes</dt><dd>Send CarPlay music and navigation through CarPlay or Bluetooth, and use the head unit’s or the iPhone’s microphone.</dd></div>
           <div><dt>Audio streams</dt><dd>Choose which car volume music and navigation use.</dd></div>
         </dl>
-      </details>
-      <details>
-        <summary>Car</summary>
+      </div>
+      <div class="page" role="tabpanel" id="page-vehicle" aria-labelledby="tab-vehicle" tabindex="0">
+        <img src="assets/vehicle.webp" width="1920" height="720" loading="lazy" alt="CoolPlay settings: Vehicle">
+        <h3>Car</h3>
         <dl>
           <div><dt>Wheel keys to learn</dt><dd>Play, pause, previous, next, answer, hang up, microphone mute, voice assistant, and arrows for moving around CarPlay.</dd></div>
           <div><dt>Quick open</dt><dd>Give Maps, Music, Phone or the CarPlay home screen a key of its own.</dd></div>
           <div><dt>Instrument cluster</dt><dd>CarPlay’s song, artist and album, and its navigation arrows.</dd></div>
-          <div><dt>Seat ventilation</dt><dd>For driver and passenger separately: start with the engine, with the air conditioning, or both, at level 1, 2 or 3. CoolPlay never turns it off.</dd></div>
           <div><dt>Location</dt><dd>Sends the head unit’s position, and its speed where available, to the iPhone when it asks. This is optional and needs a head unit with GPS for the position.</dd></div>
         </dl>
-      </details>
-      <details>
-        <summary>Help and updates</summary>
+      </div>
+      <div class="page" role="tabpanel" id="page-extras" aria-labelledby="tab-extras" tabindex="0">
+        <img src="assets/extras.webp" width="1920" height="720" loading="lazy" alt="CoolPlay settings: Extras">
+        <h3>Seat ventilation</h3>
+        <dl>
+          <div><dt>When the engine starts</dt><dd>Sets the level you chose, once per drive.</dd></div>
+          <div><dt>When the aircon starts</dt><dd>Only when the seat is off and you have not changed it by hand during this drive.</dd></div>
+          <div><dt>Level</dt><dd>1, 2 or 3, separately for the driver and the passenger.</dd></div>
+          <div><dt>Turning it off</dt><dd>CoolPlay never does. Use the car’s climate screen for that.</dd></div>
+        </dl>
+      </div>
+      <div class="page" role="tabpanel" id="page-system" aria-labelledby="tab-system" tabindex="0">
+        <img src="assets/system.webp" width="1920" height="720" loading="lazy" alt="CoolPlay settings: System">
+        <h3>Help and updates</h3>
         <dl>
           <div><dt>Head unit check</dt><dd>Shows what your head unit supports and why something does not work, and offers repairs.</dd></div>
           <div><dt>Diagnostic report</dt><dd>Shows where the last connection got stuck. Passwords and addresses are removed, and nothing is sent by itself.</dd></div>
           <div><dt>Updates</dt><dd>Once a day on Wi-Fi with internet, or whenever you press the button. You confirm every download.</dd></div>
           <div><dt>Activation</dt><dd>Online, or without internet from a USB stick or by typing the activation text.</dd></div>
         </dl>
-      </details>
-    </div>
-  </section>
-
-  <section id="settings">
-    <h2>Set it up your way</h2>
-    <p class="intro">Large controls, plain descriptions, and a light or dark look that can follow the car’s night mode.</p>
-    <div class="tour">
-      <div class="tabs" id="tabs" role="group" aria-label="Settings page to show">
-        <button type="button" data-shot="connection" aria-pressed="true">Connection</button>
-        <button type="button" data-shot="display" aria-pressed="false">Display and video</button>
-        <button type="button" data-shot="androidauto" aria-pressed="false">Android Auto</button>
-        <button type="button" data-shot="sound" aria-pressed="false">Sound</button>
-        <button type="button" data-shot="vehicle" aria-pressed="false">Vehicle</button>
-        <button type="button" data-shot="extras" aria-pressed="false">Extras</button>
-        <button type="button" data-shot="system" aria-pressed="false">System</button>
       </div>
-      <div class="screen"><img id="shot" src="assets/connection.webp" width="1920" height="720" alt="CoolPlay settings: Connection"></div>
     </div>
   </section>
 
-  <section id="compatibility" class="fit">
-    <div>
-      <h2>Check your head unit first</h2>
-      <p class="intro">CoolPlay supports this head unit only. Other cars and firmware versions are not supported.</p>
+  <section id="compatibility">
+    <h2>Check your head unit first</h2>
+    <p class="intro">CoolPlay supports this head unit only. Other cars and firmware versions are not supported.</p>
+    <div class="check">
+      <div class="card glow unit">
+        <div class="dash" aria-hidden="true"><div class="screen"><img src="assets/home.webp" width="1920" height="720" loading="lazy" alt=""></div></div>
+        <h3>Your car needs all four</h3>
+        <dl>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><dt>Car</dt><dd>Geely Coolray (SX11)</dd></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><dt>Head unit</dt><dd>Neusoft, board <code>C3ALFUS</code></dd></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><dt>Firmware</dt><dd>05.05 to 05.07</dd></div>
+          <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><dt>System</dt><dd>Android 4.3</dd></div>
+        </dl>
+      </div>
+      <div class="card phone">
+        <svg class="handset" viewBox="0 0 40 64" aria-hidden="true"><rect x="3" y="3" width="34" height="58" rx="8"/><path d="M15 9h10"/></svg>
+        <div><h3>iPhone</h3>
+        <p><strong>iOS 15 or later:</strong> USB and wireless.</p>
+        <p><strong>Earlier versions:</strong> wireless only.</p></div>
+      </div>
+      <div class="card phone">
+        <svg class="handset" viewBox="0 0 40 64" aria-hidden="true"><rect x="3" y="3" width="34" height="58" rx="8"/><circle cx="20" cy="10" r="1.500"/></svg>
+        <div><h3>Android phone</h3>
+        <p><strong>Tested:</strong> Samsung Galaxy A16.</p>
+        <p><strong>Other phones:</strong> untested.</p></div>
+      </div>
     </div>
-    <dl>
-      <div><dt>Car</dt><dd>Geely Coolray (SX11)</dd></div>
-      <div><dt>Head unit</dt><dd>Neusoft, board <code>C3ALFUS</code></dd></div>
-      <div><dt>Firmware</dt><dd>05.05 to 05.07</dd></div>
-      <div><dt>System</dt><dd>Android 4.3</dd></div>
-      <div><dt>iPhone</dt><dd>iOS 15 or later for USB; earlier versions are wireless only</dd></div>
-      <div><dt>Android phone</dt><dd>Tested with a Samsung Galaxy A16; other phones are untested</dd></div>
-    </dl>
   </section>
 
   <section id="install">
     <h2>Install it while parked</h2>
     <p class="intro">CoolPlay goes on the car’s head unit, not on the phone.</p>
     <ol class="steps">
-      <li><h3>Copy the APK</h3><p>Download it and put it on a USB stick.</p></li>
-      <li><h3>Open it in the car</h3><p>Plug the stick into the head unit, open the APK and install it.</p></li>
-      <li><h3>Activate CoolPlay</h3><p><a href="#support">Make your donation</a> and message the developer. Then scan the QR code on the screen to request activation, connect the car to the internet and press Activate online.</p></li>
-      <li><h3>Connect your phone</h3><p>In Settings &gt; Connection, choose Wireless or Wired, then connect.</p></li>
+      <li class="card "><span class="num">1</span><div class="vis" aria-hidden="true"><svg class="art" viewBox="40 0 120 90"><rect x="42" y="30" width="36" height="52" rx="8"/><path class="hi" d="M48 30V12h24v18M56 18v4M64 18v4"/><path d="M60 44v20M52 57l8 8 8-8"/></svg></div><h3>Copy the APK</h3><p>Download it and put it on a USB stick.</p></li>
+      <li class="card "><span class="num">2</span><div class="vis" aria-hidden="true"><svg class="art" viewBox="4 0 120 90"><rect x="6" y="22" width="108" height="46" rx="9"/><path class="hi" d="M60 32v18M52 43l8 8 8-8M46 58h28"/></svg></div><h3>Open it in the car</h3><p>Plug the stick into the head unit, open the APK and install it.</p></li>
+      <li class="card glow big"><span class="num">3</span><div class="vis" aria-hidden="true"><svg class="art" viewBox="32 0 120 90"><path class="hi" d="M34 18h20v20H34zM66 18h20v20H66zM34 50h20v20H34z"/><path d="M42 26h4v4h-4zM74 26h4v4h-4zM42 58h4v4h-4zM66 50h6M82 50h4M74 58h4M66 66v4M82 62h4v8h-8"/></svg></div><h3>Activate CoolPlay</h3>
+        <ol class="sub">
+          <li><a href="#support">Make your donation</a> and message the developer.</li>
+          <li>Scan the QR code on the screen to request activation.</li>
+          <li>Connect the car to the internet and press Activate online.</li>
+        </ol>
+      </li>
+      <li class="card "><span class="num">4</span><div class="vis" aria-hidden="true"><svg class="art" viewBox="12 0 120 90"><rect x="14" y="14" width="34" height="62" rx="8"/><path d="M27 68h8"/><path class="hi" d="M64 34a16 16 0 0 1 0 22M74 25a29 29 0 0 1 0 40M84 16a42 42 0 0 1 0 58"/></svg></div><h3>Connect your phone</h3><p>In Settings &gt; Connection, choose Wireless or Wired, then connect.</p></li>
     </ol>
-    <p class="note"><strong>No internet in the car?</strong> Send the device code to the maintainer. You’ll get an activation file to import from a USB stick.</p>
-    <p class="note"><strong>Using an older build called CarPlay?</strong> Uninstall it first, so the two apps do not compete for the iPhone. Its settings are not carried over.</p>
+    <div class="hints">
+      <p><strong>No internet in the car?</strong> Send the device code to the maintainer. You’ll get an activation file to import from a USB stick.</p>
+      <p><strong>Using an older build called CarPlay?</strong> Uninstall it first, so the two apps do not compete for the iPhone. Its settings are not carried over.</p>
+    </div>
   </section>
 
-  <section id="limits" class="fit">
-    <div>
-      <h2>Known limits</h2>
-      <p class="intro">CoolPlay is in active development. This is what to expect today.</p>
+  <section id="limits">
+    <h2>Known limits</h2>
+    <p class="intro">CoolPlay is in active development. This is what to expect today.</p>
+    <div class="bento limits">
+      <div class="card"><b aria-hidden="true">500 mA</b><h3>USB charging is slow</h3><p>CoolPlay offers the iPhone 500 mA to keep the car’s USB port on.</p></div>
+      <div class="card"><b aria-hidden="true">VPN</b><h3>USB needs Android’s VPN permission</h3><p>The head unit may ask again after a restart.</p></div>
+      <div class="card"><b aria-hidden="true">1 second</b><h3>Wireless can pause briefly</h3><p>For about a second now and then, mostly with a map on screen.</p></div>
+      <div class="card w3"><b aria-hidden="true">5 GHz</b><h3>The faster hotspot needs a one-time setup</h3><p>It has not been proven on a long drive.</p></div>
+      <div class="card w3"><b aria-hidden="true">1 phone</b><h3>Android Auto is new</h3><p>It has been tested in the car with one phone, and not yet on a long drive.</p></div>
     </div>
-    <ul class="limits">
-      <li><strong>USB charging is slow.</strong> CoolPlay offers the iPhone 500 mA to keep the car’s USB port on.</li>
-      <li><strong>USB needs Android’s VPN permission.</strong> The head unit may ask again after a restart.</li>
-      <li><strong>Wireless can pause for about a second</strong> now and then, mostly with a map on screen.</li>
-      <li><strong>A 5 GHz hotspot needs a one-time setup</strong> and has not been proven on a long drive.</li>
-      <li><strong>Android Auto is new.</strong> It has been tested in the car with one phone, and not yet on a long drive.</li>
-    </ul>
   </section>
 
   <aside class="warn" aria-labelledby="warn">
-    <h2 id="warn">Before you install</h2>
-    <p>CoolPlay is an experimental hobby project, provided as is and without any warranty. You install it at your own risk: third-party apps and changes made with root may break the head unit or void its warranty. Do not let the screen distract you while driving.</p>
-    <p>CoolPlay is not certified by Apple or Google. It identifies itself to the iPhone with experimental accessory keys that Apple did not issue for this project, so iPhones may stop accepting it.</p>
-    <p>For Android Auto it uses a publicly available head unit certificate that Google did not issue for this project, so Android phones may stop accepting it too.</p>
+    <h2 id="warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l9.500 16.500h-19zM12 10v4.500M12 17.200v.1"/></svg>Before you install</h2>
+    <div>
+      <p><strong>You install it at your own risk.</strong> CoolPlay is an experimental hobby project, provided as is and without any warranty. Third-party apps and changes made with root may break the head unit or void its warranty. Do not let the screen distract you while driving.</p>
+      <p><strong>Not certified by Apple.</strong> CoolPlay identifies itself to the iPhone with experimental accessory keys that Apple did not issue for this project, so iPhones may stop accepting it.</p>
+      <p><strong>Not certified by Google.</strong> For Android Auto it uses a publicly available head unit certificate that Google did not issue for this project, so Android phones may stop accepting it too.</p>
+    </div>
   </aside>
 
   <section id="support">
@@ -366,7 +546,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
       <nav class="links" aria-label="Support links"><a href="https://github.com/mvlorenzo/CoolPlay/issues">Report a problem</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 License</a><a href="https://www.facebook.com/profile.php?id=61586953613384" target="_blank" rel="noopener">Contact Developer</a></nav>
     </div>
     <div class="fine">
-      <p>CoolPlay is an independent community-driven project based on <a href="https://github.com/shilapi/xcertplay">xcertplay</a>, <a href="https://github.com/shihabal3amri/DiPlay">DiPlay</a>, and <a href="https://github.com/otnep/coorlay">coorlay</a>. It is free software: ask for the source code of your version, free of charge, on the <a href="https://github.com/mvlorenzo/CoolPlay/issues">issues page</a>.</p>
+      <p>CoolPlay is an independent community-driven project based on <a href="https://github.com/shilapi/xcertplay">xcertplay</a>, <a href="https://github.com/shihabal3amri/DiPlay">DiPlay</a>, and <a href="https://github.com/otnep/coorlay">coorlay</a>.</p>
       <p>CoolPlay is not affiliated with or endorsed by Apple, Google, Geely, or Neusoft. CarPlay, iPhone, Android, Android Auto, Geely, and Coolray are trademarks of their respective owners.</p>
     </div>
     <p class="copy">Independently developed with passion for the Coolray community. © 2026 CoolPlay.</p>
@@ -376,14 +556,43 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
 
 <script>
 (function () {
-  var shot = document.getElementById('shot'), tabs = document.querySelectorAll('#tabs button');
-  tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
-      shot.src = 'assets/' + tab.dataset.shot + '.webp';
-      shot.alt = 'CoolPlay settings: ' + tab.textContent;
+  // Without this script every page simply shows, one below the other.
+  var tabs = [].slice.call(document.querySelectorAll('.pick button'));
+  function open(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { open(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (to === undefined) return;
+      e.preventDefault();
+      open(tabs[(to + tabs.length) % tabs.length], true);
     });
   });
+  open(tabs[0]);
+
+  // Lets each part rise in once, the first time it is scrolled into view.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var parts = document.querySelectorAll('section>h2,section>.intro,.support-intro,.card,.setup,.hints p,.warn,.give,.uses>h3,.uses .features>div');
+    var watcher = new IntersectionObserver(function (seen) {
+      var turn = 0;
+      seen.forEach(function (part) {
+        if (!part.isIntersecting) return;
+        part.target.style.setProperty('--d', Math.min(turn++ * 0.09, 0.36) + 's');
+        part.target.classList.add('in');
+        watcher.unobserve(part.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    parts.forEach(function (part) { part.classList.add('rise'); watcher.observe(part); });
+    document.documentElement.classList.add('anim');
+  }
 
   // The button becomes a download only when the update server names a version.
   var server = 'https://coolplay-updates.coolplay-license-server.workers.dev/';
