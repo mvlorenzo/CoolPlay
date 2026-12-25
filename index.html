@@ -104,43 +104,41 @@ code{font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .groups dl div:last-child{border-bottom:0}
 .groups dt{color:var(--text);font-weight:600}
 .groups dd{color:var(--soft);font-weight:400}
-.support{display:block;max-width:900px;margin-inline:auto}
-.support h2{font-size:clamp(2.1rem,4.6vw,3.2rem)}
-.support .support-intro{margin-top:18px;max-width:720px;color:var(--soft);font-size:clamp(1.08rem,2vw,1.28rem);line-height:1.55}
-.support h3{margin-top:44px;font-size:clamp(1.55rem,3vw,2.15rem)}
-.support .donation-note{margin-top:12px;max-width:760px;color:var(--soft);font-size:clamp(1.08rem,2vw,1.28rem);line-height:1.55}
-.support h4{margin:36px 0 14px;font-size:1.25rem;line-height:1.35}
-.support-uses{margin:0;padding-left:34px;color:var(--soft);font-size:clamp(1.02rem,1.8vw,1.18rem);line-height:1.55}
-.support-uses li{margin:13px 0;padding-left:8px}
-.support-uses li::marker{color:var(--text);font-size:.9em}
-.donation-qr{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:center;gap:28px;margin-top:34px}
-.donation-qr>p{color:var(--soft);line-height:1.55}
-.support-actions{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:34px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.support-actions a{color:var(--text);font-weight:600;text-decoration:none}
-.support-actions a:hover{text-decoration:underline}
-.support-disclaimer{margin-top:28px;color:var(--soft);max-width:760px}
-.support-disclaimer p+p{margin-top:12px}
-.support-footer{margin-top:28px;padding:30px 20px 36px;border-radius:24px;background:#0d2a30;text-align:center;color:var(--soft)}
-.support-footer p+p{margin-top:12px}
-.support .actions .btn{overflow-wrap:anywhere}
-.donate{justify-self:end;width:min(320px,100%);padding:14px;border-radius:24px;background:#fff;color:#0b2b30;text-align:center}
+.support-intro{margin-top:18px;max-width:44em;color:var(--soft)}
+.give{display:grid;grid-template-columns:1fr auto;gap:36px 64px;align-items:center;margin-top:44px;padding:clamp(24px,4vw,48px);border-radius:28px;border:1px solid var(--line);background:
+  radial-gradient(60% 90% at 0 0,rgba(19,144,107,.42) 0,transparent 100%),
+  radial-gradient(60% 90% at 100% 100%,rgba(42,99,196,.42) 0,transparent 100%),#0b252b}
+.give h3{font-size:clamp(1.4rem,2.6vw,1.8rem);letter-spacing:-.02em;line-height:1.2}
+.give p{margin-top:14px;max-width:36em;color:#dcebeb}
+.give .actions{margin-top:28px}
+.give .small{margin-top:26px;font-size:.95rem;color:#c3d6d7}
+.uses{margin-top:64px}
+.uses>h3{font-size:clamp(1.4rem,2.6vw,1.8rem);letter-spacing:-.02em;line-height:1.2}
+.uses .features{margin-top:26px}
+.uses h4{margin:0;font-size:1.12rem;font-weight:600;line-height:1.35}
+.donate{width:300px;max-width:100%;padding:12px;border-radius:24px;background:#fff;color:#0b2b30;text-align:center}
 .donate img{width:100%}
 .donate figcaption{margin:4px 0 6px;color:#0b2b30;font-weight:600}
-footer{margin-top:72px;padding:30px 0 48px;border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
-footer p+p{margin-top:12px}
-footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
+footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px solid var(--line);color:var(--soft);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px}
+.foot .brand{color:var(--text)}
+.foot .links{display:flex;flex-wrap:wrap;gap:8px 28px}
+.foot .links a{color:var(--text);font-weight:600;text-decoration:none;padding:6px 0}
+.foot .links a:hover{text-decoration:underline}
+.fine{display:grid;grid-template-columns:1fr 1fr;gap:16px 64px;margin-top:28px}
+.copy{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
 
 @media(max-width:900px){
   .features,.steps{grid-template-columns:repeat(2,1fr)}
   .fit{grid-template-columns:1fr}
-  .donate{justify-self:start}
-  .donation-qr{grid-template-columns:1fr}
+  .give,.fine{grid-template-columns:minmax(0,1fr)}
+  .donate{justify-self:center}
   .tour{grid-template-columns:1fr;gap:20px}
   .tabs{display:flex;flex-wrap:wrap}
   .tabs button{padding:11px 18px}
 }
 @media(max-width:560px){
-  nav a:not([href="#install"]):not([href="#support"]){display:none}
+  header nav a:not([href="#install"]):not([href="#support"]){display:none}
   .features,.steps{grid-template-columns:1fr}
   .steps{gap:26px}
   .steps li{display:grid;grid-template-columns:46px 1fr;column-gap:18px}
@@ -332,43 +330,47 @@ footer .links{display:flex;flex-wrap:wrap;gap:10px 26px}
     <p>For Android Auto it uses a publicly available head unit certificate that Google did not issue for this project, so Android phones may stop accepting it too.</p>
   </aside>
 
-  <section id="support" class="support">
+  <section id="support">
     <h2>Support CoolPlay ❤️</h2>
     <p class="support-intro">CoolPlay is independently developed and maintained. Your support helps fund development tools, software subscriptions, testing equipment, and future improvements.</p>
 
-    <h3>Help keep CoolPlay improving</h3>
-    <p class="donation-note">Donations are required before activation. Once your donation is completed, please message the developer to request approval and activation of your access.</p>
-
-    <h3><strong>How Your Donations Are Used</strong></h3>
-    <p class="donation-note">All donations will go directly toward purchasing development tools, maintaining software subscriptions, and supporting the continued development and improvement of CoolPlay.</p>
-    <p class="donation-note">Currently, I use my own Geely Coolray as the primary testing vehicle. This involves considerable risks, fuel expenses, and challenges during implementation and testing. To make development safer and more efficient, I also plan to purchase a second-hand head unit module dedicated to testing and development.</p>
-    <p class="donation-note">Your support will help cover these expenses and ensure that CoolPlay continues to improve with regular updates and better compatibility.</p>
-
-    <div class="donation-qr">
-      <p>Scan the code with GCash, or with a bank or e-wallet app that supports InstaPay. Reading this on your phone? <a href="assets/donate-qr.png" download="CoolPlay-donation-QR.png">Save the QR code</a>, then open it from your payment app.</p>
+    <div class="give">
+      <div>
+        <h3>Help keep CoolPlay improving</h3>
+        <p>Donations are required before activation. Once your donation is completed, please message the developer to request approval and activation of your access.</p>
+        <div class="actions">
+          <a class="btn main" href="https://www.facebook.com/profile.php?id=61586953613384" target="_blank" rel="noopener">Message the developer</a>
+          <a class="btn" href="mailto:mv.lorenzo@icloud.com?subject=CoolPlay">mv.lorenzo@icloud.com</a>
+        </div>
+        <p class="small">Scan the code with GCash, or with a bank or e-wallet app that supports InstaPay. Reading this on your phone? <a href="assets/donate-qr.png" download="CoolPlay-donation-QR.png">Save the QR code</a>, then open it from your payment app.</p>
+      </div>
       <figure class="donate">
         <img src="assets/donate-qr.png" width="694" height="694" alt="InstaPay QR code for donating to CoolPlay with GCash">
         <figcaption>GCash · InstaPay</figcaption>
       </figure>
     </div>
 
-    <div class="support-actions" aria-label="Support links">
-      <a href="https://github.com/mvlorenzo/CoolPlay/issues">Report a problem</a>
-      <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 License</a>
-      <a href="https://www.facebook.com/profile.php?id=61586953613384" target="_blank" rel="noopener">Contact Developer</a>
-    </div>
-
-    <div class="support-disclaimer">
-      <p>CoolPlay is an independent community-driven project based on xcertplay, DiPlay, and coorlay.</p>
-      <p>CoolPlay is not affiliated with or endorsed by Apple, Google, Geely, or Neusoft. CarPlay, iPhone, Android, Android Auto, Geely, and Coolray are trademarks of their respective owners.</p>
-    </div>
-
-    <div class="support-footer">
-      <p>Independently developed with passion for the Coolray community. © 2026 CoolPlay.</p>
-      <p><a href="mailto:mv.lorenzo@icloud.com?subject=CoolPlay">mv.lorenzo@icloud.com</a></p>
+    <div class="uses">
+      <h3>How your donations are used</h3>
+      <div class="features">
+        <div><h4>Tools and subscriptions</h4><p>All donations will go directly toward purchasing development tools, maintaining software subscriptions, and supporting the continued development and improvement of CoolPlay.</p></div>
+        <div><h4>Safer testing</h4><p>Currently, I use my own Geely Coolray as the primary testing vehicle. This involves considerable risks, fuel expenses, and challenges during implementation and testing. To make development safer and more efficient, I also plan to purchase a second-hand head unit module dedicated to testing and development.</p></div>
+        <div><h4>Regular updates</h4><p>Your support will help cover these expenses and ensure that CoolPlay continues to improve with regular updates and better compatibility.</p></div>
+      </div>
     </div>
   </section>
 
+  <footer>
+    <div class="foot">
+      <a class="brand" href="./"><img src="assets/logo.png" width="40" height="40" alt="">CoolPlay</a>
+      <nav class="links" aria-label="Support links"><a href="https://github.com/mvlorenzo/CoolPlay/issues">Report a problem</a><a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0 License</a><a href="https://www.facebook.com/profile.php?id=61586953613384" target="_blank" rel="noopener">Contact Developer</a></nav>
+    </div>
+    <div class="fine">
+      <p>CoolPlay is an independent community-driven project based on <a href="https://github.com/shilapi/xcertplay">xcertplay</a>, <a href="https://github.com/shihabal3amri/DiPlay">DiPlay</a>, and <a href="https://github.com/otnep/coorlay">coorlay</a>. It is free software: ask for the source code of your version, free of charge, on the <a href="https://github.com/mvlorenzo/CoolPlay/issues">issues page</a>.</p>
+      <p>CoolPlay is not affiliated with or endorsed by Apple, Google, Geely, or Neusoft. CarPlay, iPhone, Android, Android Auto, Geely, and Coolray are trademarks of their respective owners.</p>
+    </div>
+    <p class="copy">Independently developed with passion for the Coolray community. © 2026 CoolPlay.</p>
+  </footer>
 </div>
 </main>
 
