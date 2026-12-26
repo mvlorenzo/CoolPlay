@@ -106,6 +106,7 @@ main{overflow-x:clip}
 .art .hi{stroke:var(--mint)}
 .art .dim{stroke:rgba(190,230,230,.28);stroke-width:2}
 .art .sun{fill:#ffd98a;stroke:none}
+.art .sun path{stroke:#ffd98a}
 .art .moon{fill:#a9c6ff;stroke:none}
 .art .dot{fill:var(--mint);stroke:none}
 .glow{background:
@@ -121,6 +122,8 @@ main{overflow-x:clip}
 .day .vis{position:relative;display:block}
 .day .art{display:block;max-height:152px}
 .art text{fill:currentColor;stroke:none;font:600 20px Inter,system-ui,sans-serif;text-anchor:middle}
+.art .sunny{fill:#ffd98a}
+.art .night{fill:#a9c6ff}
 .pills{display:flex;flex-wrap:wrap;gap:10px}
 .pills span{padding:9px 17px;border-radius:99px;border:1px solid rgba(165,255,201,.45);background:rgba(165,255,201,.09);color:var(--mint);font-weight:600;font-size:.95rem}
 .seats,.mix{display:grid;grid-template-columns:auto 1fr;gap:16px 20px;align-items:center;width:100%}
@@ -359,7 +362,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
         <h3>Android Auto</h3><p>Connect an Android phone with a cable, or wirelessly. It can open by itself when the phone is plugged in or comes into the car.</p>
       </div>
       <div class="card w4 day">
-        <div class="vis" aria-hidden="true"><svg class="art" viewBox="0 0 600 152"><path class="dim" d="M20 112h560"/><path class="dim" stroke-dasharray="3 9" d="M20 112C70 112 90 112 130 112"/><path class="hi" pathLength="1" d="M130 112C200-4 400-4 470 112"/><circle class="sun" cx="300" cy="25" r="15"/><path class="moon" d="M541 48a21 21 0 1 0 21 28 17 17 0 0 1-21-28z"/><path class="moon" d="M53 48a21 21 0 1 0 21 28 17 17 0 0 1-21-28z"/><circle class="dot" cx="130" cy="112" r="6"/><circle class="dot" cx="470" cy="112" r="6"/><text x="130" y="146">6:30</text><text x="470" y="146">18:30</text></svg></div>
+        <div class="vis" aria-hidden="true"><svg class="art" viewBox="0 0 600 152"><path class="dim" d="M20 112h560"/><path class="hi" pathLength="1" d="M130 112C200-4 400-4 470 112"/><g class="sun"><circle cx="300" cy="25" r="15"/><path d="M319.4 33.0L325.9 35.7M308.0 44.4L310.7 50.9M292.0 44.4L289.3 50.9M280.6 33.0L274.1 35.7M280.6 17.0L274.1 14.3M292.0 5.6L289.3 -0.9M308.0 5.6L310.7 -0.9M319.4 17.0L325.9 14.3"/></g><path class="moon" d="M541 48a21 21 0 1 0 21 28 17 17 0 0 1-21-28z"/><circle class="dot" cx="130" cy="112" r="6"/><circle class="dot" cx="470" cy="112" r="6"/><text x="130" y="146">6:30</text><text x="470" y="146">18:30</text><text class="sunny" x="300" y="146">Light</text><text class="night" x="548" y="146">Dark</text></svg></div>
         <h3>Light and dark by itself</h3><p>CarPlay and Android Auto go dark in the evening and light in the morning, or stay the way you choose.</p>
       </div>
       <div class="card w2">
