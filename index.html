@@ -277,10 +277,9 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
       <h1>CarPlay and Android Auto on your Coolray’s own screen.</h1>
       <p class="lead">CoolPlay runs on the factory Geely Coolray head unit and brings your phone’s maps, music, calls and voice assistant to it, wirelessly or over USB.</p>
       <div class="actions">
-        <a class="btn main" id="download" role="link" aria-disabled="true">Download not available right now</a>
         <a class="btn" href="#install">How to install</a>
       </div>
-      <p class="meta"><span id="release">Experimental</span> · Android 4.3 head unit · Needs activation</p>
+      <p class="meta">Experimental · Android 4.3 head unit · Needs activation</p>
     </div>
     <figure>
       <div class="screen"><img src="assets/home.webp" width="1920" height="720" alt="CoolPlay Home screen: Ready for your phone, with Bluetooth, hotspot, phone and video status and a Connect Wireless button"></div>
@@ -595,21 +594,6 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
     document.documentElement.classList.add('anim');
   }
 
-  // The button becomes a download only when the update server names a version.
-  var server = 'https://coolplay-updates.coolplay-license-server.workers.dev/';
-  fetch(server + 'manifest.json')
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (latest) {
-      if (!latest || !latest.versionName) return;
-      var button = document.getElementById('download');
-      button.href = server + 'latest.apk';
-      button.textContent = 'Download APK';
-      button.removeAttribute('aria-disabled');
-      button.removeAttribute('role');
-      document.getElementById('release').textContent = 'Version ' + latest.versionName +
-        (latest.size ? ', ' + (latest.size / 1048576).toFixed(1) + ' MB' : '') + ' · Experimental';
-    })
-    .catch(function () {});
 })();
 </script>
 </body>
