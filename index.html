@@ -61,6 +61,10 @@ h1{font-size:clamp(2.7rem,6.6vw,4.7rem)}
 figcaption{margin-top:14px;color:var(--soft);font-size:.9rem}
 
 section{padding:clamp(72px,10vw,124px) 0 0}
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:40px;border:1px solid var(--line);border-radius:clamp(14px,2.2vw,28px);background:#020708}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;margin-top:32px}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:clamp(10px,1.4vw,18px)}
+.shots b{display:block;color:var(--text);font-weight:600;font-size:1.05rem}
 .intro{margin-top:16px;max-width:40em;color:var(--soft)}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;margin-top:44px}
 .features div{padding:24px 0 30px;border-top:1px solid var(--line)}
@@ -224,6 +228,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
   .pick button{padding:10px 16px;gap:9px;border-color:var(--line)}
 }
 @media(max-width:560px){
+  .shots{grid-template-columns:1fr}
   header nav a:not([href="#install"]):not([href="#support"]){display:none}
   .features,.steps,.hints{grid-template-columns:minmax(0,1fr)}
   .bento{gap:14px}
@@ -271,24 +276,42 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
   <div class="wrap">
     <header>
       <a class="brand" href="./"><img src="assets/logo.png" width="40" height="40" alt="">CoolPlay</a>
-      <nav aria-label="Page"><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a href="#install">Install</a><a href="#support">Support</a></nav>
+      <nav aria-label="Page"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a href="#install">Install</a><a href="#support">Support</a></nav>
     </header>
     <div class="hero">
       <h1>CarPlay and Android Auto on your Coolray’s own screen.</h1>
       <p class="lead">CoolPlay runs on the factory Geely Coolray head unit and brings your phone’s maps, music, calls and voice assistant to it, wirelessly or over USB.</p>
       <div class="actions">
+        <a class="btn" href="#demo">Watch the demo</a>
         <a class="btn" href="#install">How to install</a>
       </div>
       <p class="meta">Experimental · Android 4.3 head unit · Needs activation</p>
     </div>
     <figure>
-      <div class="screen"><img src="assets/home.webp" width="1920" height="720" alt="CoolPlay Home screen: Ready for your phone, with Bluetooth, hotspot, phone and video status and a Connect Wireless button"></div>
-      <figcaption>CoolPlay 0.0.56, Glass lens design, captured in an emulator.</figcaption>
+      <div class="screen"><img src="assets/launcher.webp" width="1920" height="720" alt="CoolPlay as the car’s launcher: a large round Connect button on the left, the clock, six favorite apps and an Apps button, above the car’s climate bar"></div>
+      <figcaption>CoolPlay 0.0.67 in launcher mode, captured on a real Coolray head unit.</figcaption>
     </figure>
   </div>
 </div>
 
 <div class="wrap">
+  <section id="demo">
+    <h2>See it in the car</h2>
+    <p class="intro">The app, launcher mode, normal mode, CarPlay and Android Auto, recorded on a real Coolray head unit. The video has captions and no sound.</p>
+    <video class="film" controls playsinline preload="none" width="1920" height="1080" poster="assets/demo-poster.jpg" aria-label="CoolPlay demo video">
+      <source src="assets/demo.mp4" type="video/mp4">
+      <a href="assets/demo.mp4">Download the demo video</a>
+    </video>
+    <div class="shots">
+      <figure><img src="assets/launcher.webp" width="1920" height="720" loading="lazy" alt="CoolPlay launcher Home with a round Connect button, six favorite apps and an Apps button"><figcaption><b>Launcher mode</b>CoolPlay as the car’s Home, with your favorite apps beside Connect.</figcaption></figure>
+      <figure><img src="assets/carhome.webp" width="1920" height="720" loading="lazy" alt="The Coolray’s own Home screen with the CoolPlay icon among the car’s apps"><figcaption><b>Normal mode</b>Keep the car’s own Home and open CoolPlay like any other app.</figcaption></figure>
+      <figure><img src="assets/carplay.webp" width="1920" height="720" loading="lazy" alt="CarPlay home screen filling the Coolray display"><figcaption><b>Apple CarPlay</b>Your iPhone’s apps, using the whole screen.</figcaption></figure>
+      <figure><img src="assets/androidauto.webp" width="1920" height="720" loading="lazy" alt="Android Auto with a map of Manila beside a music card"><figcaption><b>Android Auto</b>Map and music side by side.</figcaption></figure>
+      <figure><img src="assets/home.webp" width="1920" height="720" loading="lazy" alt="CoolPlay Glass lens Home with connection status and a Connect Wireless button"><figcaption><b>Glass lens</b>The standard Home design, with every connection step in view.</figcaption></figure>
+      <figure><img src="assets/orbit.webp" width="1920" height="720" loading="lazy" alt="CoolPlay Orbit Home: Earth at night with a round Connect button"><figcaption><b>Orbit</b>One of three Home designs to choose from.</figcaption></figure>
+    </div>
+  </section>
+
   <section id="features">
     <h2>Made for the way the Coolray works</h2>
     <p class="intro">Your phone, the car’s own controls and the whole factory screen, working together.</p>
@@ -319,7 +342,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
       </div>
       <div class="card w2">
         <div class="vis" aria-hidden="true"><div class="menu"><span><svg viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4 12h16"/></svg>Back</span><span><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Settings</span><span><svg viewBox="0 0 24 24"><path d="M3 16v-4l2.5-6h13L21 12v4zM3 12h18"/><circle cx="7.5" cy="16.500" r="2"/><circle cx="16.500" cy="16.500" r="2"/></svg>Car</span><span><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Disconnect</span></div></div>
-        <h3>Quick menu</h3><p>Hold three fingers on the picture for Back, Settings, Car and Disconnect.</p>
+        <h3>Quick menu</h3><p>Press Back or hold three fingers on the picture for Back, Settings, Car and Disconnect.</p>
       </div>
       <div class="card w3">
         <div class="vis" aria-hidden="true"><div class="cluster"><svg viewBox="0 0 64 64"><path d="M18 56V34a10 10 0 0 1 10-10h22M38 10l14 14-14 14"/></svg><div><b>Song title</b><em>Artist · Album</em></div></div></div>
@@ -346,7 +369,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
 
   <section id="details">
     <h2>Set it up your way</h2>
-    <p class="intro">Pick a page to see its screen in CoolPlay 0.0.56 and everything you can set there.</p>
+    <p class="intro">Pick a page to see its screen in CoolPlay 0.0.67, captured in the car, and everything you can set there.</p>
     <div class="setup">
       <div class="pick" role="tablist" aria-label="Settings pages">
         <button type="button" role="tab" id="tab-connection" aria-controls="page-connection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500a13 13 0 0 1 18 0M6 13a8.500 8.500 0 0 1 12 0M9 16.500a4.300 4.300 0 0 1 6 0"/><path d="M12 20h.01"/></svg>Connection</button>
@@ -369,7 +392,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
         </dl>
       </div>
       <div class="page" role="tabpanel" id="page-androidauto" aria-labelledby="tab-androidauto" tabindex="0">
-        <img src="assets/androidauto.webp" width="1920" height="720" loading="lazy" alt="CoolPlay settings: Android Auto">
+        <img src="assets/androidauto.webp" width="1920" height="720" loading="lazy" alt="Android Auto running on the Coolray screen">
         <h3>Android Auto</h3>
         <dl>
           <div><dt>Two ways to connect</dt><dd>By USB cable, or wirelessly through the car’s Bluetooth and the head unit’s hotspot.</dd></div>
@@ -389,7 +412,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
           <div><dt>Frame rate</dt><dd>Automatic, 20, 30 or 60 frames per second.</dd></div>
           <div><dt>Decoding</dt><dd>H.264 in hardware or software, and optional H.265.</dd></div>
           <div><dt>Appearance</dt><dd>For CarPlay and Android Auto: always light, always dark, or automatic. Without a night mode in the car, it is light from 6:30 to 18:30.</dd></div>
-          <div><dt>Home</dt><dd>Two designs, Glass lens and Classic. Show or hide the car’s date and climate bars around it.</dd></div>
+          <div><dt>Home</dt><dd>Three designs: Glass lens, Orbit and Classic. Show or hide the car’s date and climate bars around it.</dd></div>
           <div><dt>Car brand logo</dt><dd>Choose from nearly 500 car logos for the CarPlay icon that leads back to the car.</dd></div>
           <div><dt>Screen</dt><dd>Full-screen picture, right-hand drive and screen rotation.</dd></div>
         </dl>
@@ -430,6 +453,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
         <img src="assets/system.webp" width="1920" height="720" loading="lazy" alt="CoolPlay settings: System">
         <h3>Help and updates</h3>
         <dl>
+          <div><dt>Launcher</dt><dd>Make CoolPlay the car’s Home, with up to nine favorite apps and a list of all apps. Switch it off to return to the car’s own Home.</dd></div>
           <div><dt>Head unit check</dt><dd>Shows what your head unit supports and why something does not work, and offers repairs.</dd></div>
           <div><dt>Diagnostic report</dt><dd>Shows where the last connection got stuck. Passwords and addresses are removed, and nothing is sent by itself.</dd></div>
           <div><dt>Updates</dt><dd>Once a day on Wi-Fi with internet, or whenever you press the button. You confirm every download.</dd></div>
@@ -580,7 +604,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
 
   // Lets each part rise in once, the first time it is scrolled into view.
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var parts = document.querySelectorAll('section>h2,section>.intro,.support-intro,.card,.setup,.hints p,.warn,.give,.uses>h3,.uses .features>div');
+    var parts = document.querySelectorAll('section>h2,section>.intro,.film,.shots figure,.support-intro,.card,.setup,.hints p,.warn,.give,.uses>h3,.uses .features>div');
     var watcher = new IntersectionObserver(function (seen) {
       var turn = 0;
       seen.forEach(function (part) {
