@@ -61,10 +61,33 @@ h1{font-size:clamp(2.7rem,6.6vw,4.7rem)}
 figcaption{margin-top:14px;color:var(--soft);font-size:.9rem}
 
 section{padding:clamp(72px,10vw,124px) 0 0}
-.film{display:block;width:100%;height:auto;aspect-ratio:16/9;margin-top:40px;border:1px solid var(--line);border-radius:clamp(14px,2.2vw,28px);background:#020708}
+.film{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:clamp(8px,1.3vw,17px);background:#020708}
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:32px 24px;margin-top:32px}
-.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:clamp(10px,1.4vw,18px)}
 .shots b{display:block;color:var(--text);font-weight:600;font-size:1.05rem}
+/* With the script the pictures become a 3D row of screens. It sets --d (places from the middle), --a (the same without sign), --lay (lying back before it is scrolled up) and --tx, --ty (pointer). */
+main{overflow-x:clip}
+.show{grid-template-columns:minmax(0,1fr);gap:0;margin-top:clamp(56px,7vw,88px);position:relative;isolation:isolate;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-select:none;user-select:none}
+.show.drag{cursor:grabbing}
+.show figure{grid-area:1/1;perspective:1500px;perspective-origin:50% 40%;pointer-events:none}
+.show .screen{position:relative;width:84%;margin-inline:auto;pointer-events:auto;will-change:transform;
+  transform:translateX(calc(var(--d)*66%)) translateZ(calc(var(--a)*-300px)) rotateY(calc(var(--turn)*-42deg + var(--tx)*7deg)) rotateX(calc(var(--lay)*38deg - var(--ty)*6deg)) scale(calc(1 - var(--lay)*.12));
+  box-shadow:0 0 0 1px rgba(255,255,255,.2),0 2px 0 1px rgba(255,255,255,.12),0 50px 90px -10px rgba(0,0,0,.7)}
+.show .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(rgba(4,16,20,var(--dim)),rgba(4,16,20,var(--dim))),
+  linear-gradient(115deg,transparent 32%,rgba(255,255,255,.17) 47%,rgba(255,255,255,.03) 56%,transparent 62%) calc(50% - var(--tx)*70% - var(--d)*90%) 0/220% 100% no-repeat}
+.show figure:not(.on) .screen{cursor:pointer}
+.show figcaption{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;margin-top:34px;font-size:1.08rem;text-align:center;opacity:0;translate:0 14px}
+.show .on figcaption{opacity:1;translate:none;transition:opacity .45s ease .2s,translate .6s cubic-bezier(.2,.75,.25,1) .2s}
+.show b{font-weight:700;font-size:clamp(1.6rem,3.4vw,2.4rem);letter-spacing:-.03em;line-height:1.15}
+.aura{position:absolute;inset:-4% -6% 60px;z-index:-1;filter:blur(80px) saturate(1.7);pointer-events:none}
+.aura i{position:absolute;inset:0;background:center/cover;opacity:0;transition:opacity .9s ease}
+.aura .on{opacity:.7}
+.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:36px}
+.rail button{min-width:0;padding:0;border:0;background:none;color:var(--soft);font:600 .92rem/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.rail img{width:100%;margin-bottom:10px;border-radius:10px;opacity:.55;box-shadow:0 0 0 1px var(--line);transition:opacity .2s,box-shadow .2s,translate .25s}
+.rail button:hover,.rail [aria-selected=true]{color:var(--text)}
+.rail button:hover img{opacity:.9;translate:0 -4px}
+.rail [aria-selected=true] img{opacity:1;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--mint)}
 .intro{margin-top:16px;max-width:40em;color:var(--soft)}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px;margin-top:44px}
 .features div{padding:24px 0 30px;border-top:1px solid var(--line)}
@@ -228,7 +251,13 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
   .pick button{padding:10px 16px;gap:9px;border-color:var(--line)}
 }
 @media(max-width:560px){
-  .shots{grid-template-columns:1fr}
+  .shots{grid-template-columns:minmax(0,1fr)}
+  .show figure{perspective:800px}
+  .show .screen{width:92%}
+  .show figcaption{margin-top:24px;font-size:1rem}
+  .aura{filter:blur(40px) saturate(1.5)}
+  .rail{grid-template-columns:repeat(3,1fr);gap:18px 12px}
+  .rail button{font-size:.82rem}
   header nav a:not([href="#install"]):not([href="#support"]){display:none}
   .features,.steps,.hints{grid-template-columns:minmax(0,1fr)}
   .bento{gap:14px}
@@ -267,7 +296,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
 .anim .card.in .flow span+span::after{transform:none;transition:transform .5s ease calc(var(--d,0s) + .4s)}
 .anim .card.in .flow span:last-child::after{transition-delay:calc(var(--d,0s) + .9s)}
 @media print{.anim .rise{opacity:1;translate:none}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.show .on figcaption,.aura i,.rail img{transition:none}}
 </style>
 </head>
 <body>
@@ -276,7 +305,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
   <div class="wrap">
     <header>
       <a class="brand" href="./"><img src="assets/logo.png" width="40" height="40" alt="">CoolPlay</a>
-      <nav aria-label="Page"><a href="#demo">Demo</a><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a href="#install">Install</a><a href="#support">Support</a></nav>
+      <nav aria-label="Page"><a href="#demo">Demo</a><a href="#screens">Screens</a><a href="#features">Features</a><a href="#compatibility">Compatibility</a><a href="#install">Install</a><a href="#support">Support</a></nav>
     </header>
     <div class="hero">
       <h1>CarPlay and Android Auto on your Coolray’s own screen.</h1>
@@ -287,28 +316,29 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
       </div>
       <p class="meta">Experimental · Android 4.3 head unit · Needs activation</p>
     </div>
-    <figure>
-      <div class="screen"><img src="assets/launcher.webp" width="1920" height="720" alt="CoolPlay as the car’s launcher: a large round Connect button on the left, the clock, six favorite apps and an Apps button, above the car’s climate bar"></div>
-      <figcaption>CoolPlay 0.0.67 in launcher mode, captured on a real Coolray head unit.</figcaption>
+    <figure id="demo">
+      <div class="screen">
+        <video class="film" controls playsinline preload="none" width="1920" height="1080" poster="assets/demo-poster.jpg" aria-label="CoolPlay demo video">
+          <source src="assets/demo.mp4" type="video/mp4">
+          <a href="assets/demo.mp4">Download the demo video</a>
+        </video>
+      </div>
+      <figcaption>CoolPlay 0.0.67, recorded on a real Coolray head unit. The video has captions and background music.</figcaption>
     </figure>
   </div>
 </div>
 
 <div class="wrap">
-  <section id="demo">
+  <section id="screens">
     <h2>See it in the car</h2>
-    <p class="intro">The app, launcher mode, normal mode, CarPlay and Android Auto, recorded on a real Coolray head unit. The video has captions and background music.</p>
-    <video class="film" controls playsinline preload="none" width="1920" height="1080" poster="assets/demo-poster.jpg" aria-label="CoolPlay demo video">
-      <source src="assets/demo.mp4" type="video/mp4">
-      <a href="assets/demo.mp4">Download the demo video</a>
-    </video>
+    <p class="intro">CarPlay, Android Auto and CoolPlay’s own Home designs, captured on a real Coolray head unit.</p>
     <div class="shots">
-      <figure><img src="assets/launcher.webp" width="1920" height="720" loading="lazy" alt="CoolPlay launcher Home with a round Connect button, six favorite apps and an Apps button"><figcaption><b>Launcher mode</b>CoolPlay as the car’s Home, with your favorite apps beside Connect.</figcaption></figure>
-      <figure><img src="assets/carhome.webp" width="1920" height="720" loading="lazy" alt="The Coolray’s own Home screen with the CoolPlay icon among the car’s apps"><figcaption><b>Normal mode</b>Keep the car’s own Home and open CoolPlay like any other app.</figcaption></figure>
-      <figure><img src="assets/carplay.webp" width="1920" height="720" loading="lazy" alt="CarPlay home screen filling the Coolray display"><figcaption><b>Apple CarPlay</b>Your iPhone’s apps, using the whole screen.</figcaption></figure>
-      <figure><img src="assets/androidauto.webp" width="1920" height="720" loading="lazy" alt="Android Auto with a map of Manila beside a music card"><figcaption><b>Android Auto</b>Map and music side by side.</figcaption></figure>
-      <figure><img src="assets/home.webp" width="1920" height="720" loading="lazy" alt="CoolPlay Glass lens Home with connection status and a Connect Wireless button"><figcaption><b>Glass lens</b>The standard Home design, with every connection step in view.</figcaption></figure>
-      <figure><img src="assets/orbit.webp" width="1920" height="720" loading="lazy" alt="CoolPlay Orbit Home: Earth at night with a round Connect button"><figcaption><b>Orbit</b>One of three Home designs to choose from.</figcaption></figure>
+      <figure><div class="screen"><img src="assets/carplay.webp" width="1920" height="720" loading="lazy" alt="CarPlay home screen filling the Coolray display"></div><figcaption><b>Apple CarPlay</b> Your iPhone’s apps, using the whole screen.</figcaption></figure>
+      <figure><div class="screen"><img src="assets/androidauto.webp" width="1920" height="720" loading="lazy" alt="Android Auto with a map of Manila beside a music card"></div><figcaption><b>Android Auto</b> Map and music side by side.</figcaption></figure>
+      <figure><div class="screen"><img src="assets/launcher.webp" width="1920" height="720" loading="lazy" alt="CoolPlay launcher Home with a round Connect button, six favorite apps and an Apps button"></div><figcaption><b>Launcher mode</b> CoolPlay as the car’s Home, with your favorite apps beside Connect.</figcaption></figure>
+      <figure><div class="screen"><img src="assets/carhome.webp" width="1920" height="720" loading="lazy" alt="The Coolray’s own Home screen with the CoolPlay icon among the car’s apps"></div><figcaption><b>Normal mode</b> Keep the car’s own Home and open CoolPlay like any other app.</figcaption></figure>
+      <figure><div class="screen"><img src="assets/home.webp" width="1920" height="720" loading="lazy" alt="CoolPlay Glass lens Home with connection status and a Connect Wireless button"></div><figcaption><b>Glass lens</b> The standard Home design, with every connection step in view.</figcaption></figure>
+      <figure><div class="screen"><img src="assets/orbit.webp" width="1920" height="720" loading="lazy" alt="CoolPlay Orbit Home: Earth at night with a round Connect button"></div><figcaption><b>Orbit</b> One of three Home designs to choose from.</figcaption></figure>
     </div>
   </section>
 
@@ -581,30 +611,179 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
 <script>
 (function () {
   // Without this script every page simply shows, one below the other.
-  var tabs = [].slice.call(document.querySelectorAll('.pick button'));
-  function open(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  function tabset(tabs, show) {
+    function open(i, focus) {
+      i = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, n) {
+        t.setAttribute('aria-selected', String(n === i));
+        t.tabIndex = n === i ? 0 : -1;
+      });
+      show(i);
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { open(i); });
+      tab.addEventListener('keydown', function (e) {
+        var to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        open(to, true);
+      });
     });
-    if (focus) tab.focus();
+    open(0);
+    return open;
   }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { open(tab); });
-    tab.addEventListener('keydown', function (e) {
-      var to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-      if (to === undefined) return;
-      e.preventDefault();
-      open(tabs[(to + tabs.length) % tabs.length], true);
+
+  var picks = [].slice.call(document.querySelectorAll('.pick button'));
+  tabset(picks, function (i) {
+    picks.forEach(function (t, n) { document.getElementById(t.getAttribute('aria-controls')).hidden = n !== i; });
+  });
+
+  // Turns the grid of pictures into a 3D row of screens with small ones to pick from.
+  var stage = document.querySelector('.shots');
+  var views = [].slice.call(stage.querySelectorAll('figure'));
+  var aura = document.createElement('div');
+  var rail = document.createElement('div');
+  var count = views.length;
+  var still = matchMedia('(prefers-reduced-motion:reduce)');
+  var goal = 0, pos = 0, tx = 0, ty = 0, aimX = 0, aimY = 0, lay = 0, last = 0, frame = 0;
+  aura.className = 'aura';
+  rail.className = 'rail';
+  rail.setAttribute('role', 'tablist');
+  rail.setAttribute('aria-label', 'Screens');
+  var thumbs = views.map(function (view, i) {
+    var picture = view.querySelector('img').getAttribute('src');
+    var light = document.createElement('i');
+    light.style.backgroundImage = 'url(' + picture + ')';
+    aura.appendChild(light);
+    var thumb = document.createElement('button');
+    var small = new Image(1920, 720);
+    small.loading = 'lazy';
+    small.alt = '';
+    small.src = picture;
+    thumb.type = 'button';
+    thumb.id = 'shot-tab-' + i;
+    thumb.setAttribute('role', 'tab');
+    thumb.setAttribute('aria-controls', view.id = 'shot-' + i);
+    thumb.appendChild(small);
+    thumb.appendChild(document.createTextNode(view.querySelector('b').textContent));
+    view.setAttribute('role', 'tabpanel');
+    view.setAttribute('aria-labelledby', thumb.id);
+    rail.appendChild(thumb);
+    return thumb;
+  });
+  stage.appendChild(aura);
+  stage.classList.add('show');
+  stage.parentNode.insertBefore(rail, stage.nextSibling);
+  views.forEach(function (view) { view.querySelector('img').draggable = false; });
+
+  function wrap(n) { return ((n % count) + count) % count; }
+  function paint() {
+    stage.style.setProperty('--lay', lay.toFixed(4));
+    views.forEach(function (view, n) {
+      // The row is a loop: a screen changes sides while it is fully faded out.
+      var d = wrap(n - pos + count / 2) - count / 2, a = Math.abs(d), near = Math.max(0, 1 - a);
+      var css = view.style;
+      css.setProperty('--d', d.toFixed(4));
+      css.setProperty('--a', a.toFixed(4));
+      css.setProperty('--turn', Math.max(-1, Math.min(1, d)).toFixed(4));
+      css.setProperty('--dim', Math.min(0.62, a * 0.5).toFixed(3));
+      css.setProperty('--tx', (tx * near).toFixed(4));
+      css.setProperty('--ty', (ty * near).toFixed(4));
+      css.zIndex = 10 - Math.round(a * 2);
+      var screen = view.firstElementChild.style;
+      screen.opacity = Math.max(0, Math.min(1, 2.6 - a)).toFixed(3);
+      screen.visibility = a > 2.59 ? 'hidden' : 'visible';
+    });
+  }
+  function tick(time) {
+    var ease = 1 - Math.exp(-Math.min(64, time - last) / 130);
+    last = time;
+    if (!drag || !drag.on) pos += (goal - pos) * ease;
+    tx += (aimX - tx) * ease;
+    ty += (aimY - ty) * ease;
+    var rest = Math.abs(goal - pos) + Math.abs(aimX - tx) + Math.abs(aimY - ty) < 0.002;
+    if (rest) { pos = goal; tx = aimX; ty = aimY; }
+    paint();
+    frame = rest || (drag && drag.on) ? 0 : requestAnimationFrame(tick);
+  }
+  function wake() {
+    if (still.matches) { if (!drag || !drag.on) pos = goal; tx = ty = 0; paint(); return; }
+    if (!frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+  }
+
+  var drag = null, dragged = false;
+  var openShot = tabset(thumbs, function (i) {
+    goal += wrap(i - goal + count / 2) - count / 2;
+    views.forEach(function (view, n) {
+      view.classList.toggle('on', n === i);
+      view.setAttribute('aria-hidden', String(n !== i));
+      aura.children[n].classList.toggle('on', n === i);
+    });
+    wake();
+  });
+  views.forEach(function (view, i) {
+    view.firstElementChild.addEventListener('click', function () {
+      if (!dragged && wrap(goal) !== i) openShot(i);
     });
   });
-  open(tabs[0]);
+
+  stage.addEventListener('pointerdown', function (e) {
+    dragged = false;
+    if (e.isPrimary && e.button === 0) drag = { id: e.pointerId, x: e.clientX, pos: pos, on: false, lastX: e.clientX, lastT: e.timeStamp, speed: 0 };
+  });
+  stage.addEventListener('pointermove', function (e) {
+    var box = stage.getBoundingClientRect();
+    if (drag && e.pointerId === drag.id) {
+      var x = e.clientX - drag.x;
+      if (!drag.on && Math.abs(x) > 8) {
+        drag.on = dragged = true;
+        stage.setPointerCapture(e.pointerId);
+        stage.classList.add('drag');
+      }
+      if (drag.on) {
+        drag.speed = (e.clientX - drag.lastX) / Math.max(1, e.timeStamp - drag.lastT);
+        drag.lastX = e.clientX;
+        drag.lastT = e.timeStamp;
+        pos = drag.pos - Math.max(-2, Math.min(2, x / (box.width * 0.6)));
+        paint();
+      }
+    } else if (e.pointerType === 'mouse' && !still.matches) {
+      aimX = (e.clientX - box.left) / box.width * 2 - 1;
+      aimY = (e.clientY - box.top) / box.height * 2 - 1;
+      wake();
+    }
+  });
+  function drop(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var was = drag;
+    drag = null;
+    stage.classList.remove('drag');
+    if (!was.on) return;
+    var to = Math.round(pos);
+    // A quick flick moves on even when the drag was short.
+    if (e.type === 'pointerup' && to === Math.round(was.pos) && e.timeStamp - was.lastT < 80 && Math.abs(was.speed) > 0.3) to += was.speed < 0 ? 1 : -1;
+    openShot(wrap(to));
+  }
+  stage.addEventListener('pointerup', drop);
+  stage.addEventListener('pointercancel', drop);
+  stage.addEventListener('pointerleave', function () { aimX = aimY = 0; wake(); });
+
+  // The screen lies back below the fold and stands up as it is scrolled into view.
+  function stand() {
+    var top = stage.getBoundingClientRect().top / innerHeight;
+    var next = still.matches ? 0 : Math.max(0, Math.min(1, (top - 0.3) / 0.6));
+    if (next !== lay) { lay = next; paint(); }
+  }
+  addEventListener('scroll', stand, { passive: true });
+  addEventListener('resize', stand);
+  still.addEventListener('change', function () { stand(); wake(); });
+  stand();
+  paint();
 
   // Lets each part rise in once, the first time it is scrolled into view.
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var parts = document.querySelectorAll('section>h2,section>.intro,.film,.shots figure,.support-intro,.card,.setup,.hints p,.warn,.give,.uses>h3,.uses .features>div');
+    var parts = document.querySelectorAll('section>h2,section>.intro,.rail,.support-intro,.card,.setup,.hints p,.warn,.give,.uses>h3,.uses .features>div');
     var watcher = new IntersectionObserver(function (seen) {
       var turn = 0;
       seen.forEach(function (part) {
