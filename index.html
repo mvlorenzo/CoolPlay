@@ -211,6 +211,20 @@ code{font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .warn p{color:#c3d6d7;font-size:1rem}
 .warn strong{display:block;margin-bottom:5px;color:var(--text);font-weight:600}
 .support-intro{margin-top:18px;max-width:44em;color:var(--soft)}
+.plans{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.plans li{display:flex;flex-direction:column;padding:28px 30px 30px;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,#103138,#0b252b 60%)}
+.plans h3{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;min-height:32px;color:#dcebeb}
+.plans em{padding:4px 12px;border-radius:99px;background:rgba(165,255,201,.14);color:var(--mint);font-style:normal;font-size:.85rem}
+.plans .price{display:flex;align-items:flex-start;margin-top:22px;font-weight:700;font-size:clamp(2.7rem,4.8vw,3.7rem);line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.plans .price span{margin:.1em .14em 0 0;font-size:.5em;font-weight:600;letter-spacing:0;color:var(--mint)}
+.plans .per{margin-top:12px;color:var(--soft);font-size:1rem}
+.plans .best{border-color:rgba(165,255,201,.6);background:
+  radial-gradient(90% 90% at 0 0,rgba(19,144,107,.75) 0,transparent 100%),
+  radial-gradient(90% 90% at 100% 100%,rgba(42,99,196,.6) 0,transparent 100%),#0b2f35}
+.plans .best h3{color:var(--text)}
+.plans .best em{background:var(--mint);color:#0b2b30}
+.plans .best .per{color:#dcebeb}
+.plans+.give{margin-top:18px}
 .give{display:grid;grid-template-columns:1fr auto;gap:36px 64px;align-items:center;margin-top:44px;padding:clamp(24px,4vw,48px);border-radius:28px;border:1px solid var(--line);background:
   radial-gradient(60% 90% at 0 0,rgba(19,144,107,.42) 0,transparent 100%),
   radial-gradient(60% 90% at 100% 100%,rgba(42,99,196,.42) 0,transparent 100%),#0b252b}
@@ -246,7 +260,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
   .check .unit{grid-column:1/-1;grid-row:auto}
   .features{grid-template-columns:repeat(2,1fr)}
   .warn div{grid-template-columns:1fr}
-  .give,.fine{grid-template-columns:minmax(0,1fr)}
+  .plans,.give,.fine{grid-template-columns:minmax(0,1fr)}
   .donate{justify-self:center}
   .setup{grid-template-columns:minmax(0,1fr)}
   .page{grid-column:1}
@@ -571,6 +585,12 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
     <h2>Support CoolPlay ❤️</h2>
     <p class="support-intro">CoolPlay is independently developed and maintained. Your support helps fund development tools, software subscriptions, testing equipment, and future improvements.</p>
 
+    <ul class="plans" aria-label="Donation options">
+      <li><h3>Monthly</h3><p class="price"><span>₱</span>200</p><p class="per">Every month</p></li>
+      <li><h3>Yearly <em>Save ₱400</em></h3><p class="price"><span>₱</span>2,000</p><p class="per">Every year</p></li>
+      <li class="best"><h3>Lifetime <em>Pay once</em></h3><p class="price"><span>₱</span>3,000</p><p class="per">One donation, nothing to renew</p></li>
+    </ul>
+
     <div class="give">
       <div>
         <h3>Help keep CoolPlay improving</h3>
@@ -786,7 +806,7 @@ footer{margin-top:clamp(72px,10vw,124px);padding:36px 0 48px;border-top:1px soli
 
   // Lets each part rise in once, the first time it is scrolled into view.
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
-    var parts = document.querySelectorAll('section>h2,section>.intro,.rail,.support-intro,.card,.setup,.hints p,.warn,.give,.uses>h3,.uses .features>div');
+    var parts = document.querySelectorAll('section>h2,section>.intro,.rail,.support-intro,.plans li,.card,.setup,.hints p,.warn,.give,.uses>h3,.uses .features>div');
     var watcher = new IntersectionObserver(function (seen) {
       var turn = 0;
       seen.forEach(function (part) {
